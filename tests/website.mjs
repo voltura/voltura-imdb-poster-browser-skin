@@ -39,7 +39,8 @@ try {
     const preview = page.getByRole('region',{name:'Find your next film.'}).getByRole('img');
     assert.ok(await preview.evaluate(img => img.complete && img.naturalWidth > 0),'The real product image loads');
     const previewBounds = await preview.boundingBox();
-    assert.ok(previewBounds.y >= 0 && previewBounds.y + previewBounds.height <= height,`The full product preview fits at ${width} × ${height}`);
+    assert.ok(previewBounds && previewBounds.y >= 0 && previewBounds.y + previewBounds.height <= height,
+      `The full product preview fits at ${width} × ${height}: ${JSON.stringify(previewBounds)}`);
     const installLink = await page.getByRole('region',{name:'Find your next film.'}).getByRole('link',{name:'Add to Chrome'}).boundingBox();
     assert.ok(installLink.y >= 0 && installLink.y + installLink.height <= height,`The install action fits at ${width} × ${height}`);
     const anchors = await page.locator('a[href^="#"]').evaluateAll(links => links.map(link => link.hash.slice(1)));
