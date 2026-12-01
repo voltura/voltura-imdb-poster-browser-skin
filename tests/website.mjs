@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import {unzipSync} from 'fflate';
 
 const root = fileURLToPath(new URL('../',import.meta.url));
-const mime = {'.html':'text/html','.js':'text/javascript','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml','.zip':'application/zip'};
+const mime = {'.html':'text/html','.css':'text/css','.js':'text/javascript','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml','.webp':'image/webp','.zip':'application/zip'};
 const server = createServer(async (request,response) => {
   const name = new URL(request.url,'http://localhost').pathname;
   const file = path.resolve(root,'.' + (name === '/' ? '/index.html' : name));
@@ -22,15 +22,33 @@ await mkdir(path.join(root,'output/playwright'),{recursive:true});
 try {
   const context = await browser.newContext({permissions:['clipboard-read','clipboard-write']});
   const page = await context.newPage();
-  for (const width of [1280,720,390]) {
-    await page.setViewportSize({width,height:800}); await page.goto(base);
-    assert.equal(await page.getByRole('heading',{name:'One extension. All the posters.'}).isVisible(),true);
-    assert.equal(await page.getByRole('heading',{name:'Your browser. A better view.'}).isVisible(),true);
-    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),true,`No horizontal overflow at ${width}px`);
+  for (const viewport of [{width:1280,height:720},{width:720,height:800},{width:390,height:667},{width:320,height:568}]) {
+    const {width,height} = viewport;
+    await page.setViewportSize(viewport); await page.goto(base);
+    assert.equal(await page.getByRole('heading',{name:'Install on Chrome'}).isVisible(),true);
+    assert.equal(await page.getByRole('heading',{name:'Install the userscript'}).isVisible(),true);
+    const layout = await page.evaluate(() => {
+      const {scrollWidth} = document.documentElement;
+      const overflowingElements = scrollWidth > innerWidth
+        ? Array.from(document.querySelectorAll('body *')).filter(element => element.getBoundingClientRect().right > innerWidth)
+          .slice(0, 5).map(element => element.className || element.tagName)
+        : [];
+      return {scrollWidth, overflowingElements};
+    });
+    assert.ok(layout.scrollWidth <= width,`Horizontal overflow at ${width}px: ${JSON.stringify(layout)}`);
+    const preview = page.getByRole('region',{name:'Find your next film.'}).getByRole('img');
+    assert.ok(await preview.evaluate(img => img.complete && img.naturalWidth > 0),'The real product image loads');
+    const previewBounds = await preview.boundingBox();
+    assert.ok(previewBounds && previewBounds.y >= 0 && previewBounds.y + previewBounds.height <= height,
+      `The full product preview fits at ${width} × ${height}: ${JSON.stringify(previewBounds)}`);
+    const installLink = await page.getByRole('region',{name:'Find your next film.'}).getByRole('link',{name:'Add to Chrome'}).boundingBox();
+    assert.ok(installLink.y >= 0 && installLink.y + installLink.height <= height,`The install action fits at ${width} × ${height}`);
     const anchors = await page.locator('a[href^="#"]').evaluateAll(links => links.map(link => link.hash.slice(1)));
     for (const id of anchors) assert.equal(await page.locator('[id="'+id+'"]').count(),1);
     await page.screenshot({path:path.join(root,`output/playwright/website-${width}.png`),fullPage:true});
   }
+  await page.getByRole('link',{name:'Watch demo'}).click();
+  assert.equal(new URL(page.url()).hash,'#demo');
   await page.getByRole('button',{name:'Copy userscript'}).click();
   await page.waitForFunction(() => document.getElementById('copy-status').textContent.length > 0);
   assert.match(await page.locator('#copy-status').textContent(),/Copied!/);
@@ -43,5 +61,5 @@ try {
   assert.match(await page.title(),/Privacy/);
   assert.equal(await page.getByRole('heading',{name:'Local cache and retention'}).isVisible(),true);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),true);
-  console.log('PASS website at 1280, 720 and 390px, both installation paths, anchors, original-script clipboard copy, ZIP download, privacy navigation.');
+  console.log('PASS first-screen preview and install action at laptop, tablet and phone sizes, demo navigation, both installation paths, clipboard copy, ZIP download and privacy navigation.');
 } finally {await browser.close(); await new Promise(resolve => server.close(resolve));}
