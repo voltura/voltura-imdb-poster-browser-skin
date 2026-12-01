@@ -56,7 +56,6 @@ h1, h2, h3, p, figure { margin: 0; }
 .brand, .site-nav {
   display: flex;
   align-items: center;
-  white-space: nowrap;
 }
 
 .brand {
@@ -68,7 +67,8 @@ h1, h2, h3, p, figure { margin: 0; }
   text-decoration: none;
 }
 
-.site-nav { gap: clamp(16px, 2.8vw, 38px); }
+.brand img { flex: none; }
+.site-nav { gap: clamp(16px, 2.8vw, 38px); white-space: nowrap; }
 
 .site-nav a, .demo-link {
   display: inline-flex;
@@ -86,6 +86,7 @@ h1, h2, h3, p, figure { margin: 0; }
 
 .hero {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 24px;
   padding-block: var(--section-gap);
 }
@@ -297,10 +298,10 @@ footer p { flex: 1 1 32rem; max-width: 78ch; margin-inline-end: auto; }
   .wrap { width: calc(100% - 32px); }
   .site-header { min-height: 62px; }
   .hero { padding-block: 28px; }
-  .features { grid-template-columns: 1fr; gap: 16px; padding-block: 20px; }
+  .features { grid-template-columns: minmax(0, 1fr); gap: 16px; padding-block: 20px; }
   .features article { padding-inline: 0; }
   .features article + article { padding-top: 16px; border-inline-start: 0; border-top: 1px solid var(--line); }
-  .split { grid-template-columns: 1fr; gap: 20px; }
+  .split { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .demo .section-intro { padding-top: 0; }
 }
 

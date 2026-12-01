@@ -27,7 +27,15 @@ try {
     await page.setViewportSize(viewport); await page.goto(base);
     assert.equal(await page.getByRole('heading',{name:'Install on Chrome'}).isVisible(),true);
     assert.equal(await page.getByRole('heading',{name:'Install the userscript'}).isVisible(),true);
-    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),true,`No horizontal overflow at ${width}px`);
+    const layout = await page.evaluate(() => {
+      const {scrollWidth} = document.documentElement;
+      const overflowingElements = scrollWidth > innerWidth
+        ? Array.from(document.querySelectorAll('body *')).filter(element => element.getBoundingClientRect().right > innerWidth)
+          .slice(0, 5).map(element => element.className || element.tagName)
+        : [];
+      return {scrollWidth, overflowingElements};
+    });
+    assert.ok(layout.scrollWidth <= width,`Horizontal overflow at ${width}px: ${JSON.stringify(layout)}`);
     const preview = page.getByRole('region',{name:'Find your next film.'}).getByRole('img');
     assert.ok(await preview.evaluate(img => img.complete && img.naturalWidth > 0),'The real product image loads');
     const previewBounds = await preview.boundingBox();
