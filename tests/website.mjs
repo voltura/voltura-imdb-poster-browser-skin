@@ -4,6 +4,7 @@ import {readFile, mkdir} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
 import assert from 'node:assert/strict';
+import sharp from 'sharp';
 import {unzipSync} from 'fflate';
 
 const root = fileURLToPath(new URL('../',import.meta.url));
@@ -47,6 +48,8 @@ try {
     for (const id of anchors) assert.equal(await page.locator('[id="'+id+'"]').count(),1);
     await page.screenshot({path:path.join(root,`output/playwright/website-${width}.png`),fullPage:true});
   }
+  await page.getByText('Install or update the manual ZIP',{exact:true}).click();
+  assert.ok(await page.getByRole('link',{name:'Download the extension ZIP'}).isVisible());
   await page.getByRole('link',{name:'Watch demo'}).click();
   assert.equal(new URL(page.url()).hash,'#demo');
   await page.getByRole('button',{name:'Copy userscript'}).click();
@@ -54,7 +57,18 @@ try {
   assert.match(await page.locator('#copy-status').textContent(),/Copied!/);
   const clipboard = await page.evaluate(() => navigator.clipboard.readText());
   assert.equal(clipboard.replace(/\r\n/g,'\n'),(await readFile(path.join(root,'imdb-poster-browser.user.js'),'utf8')).replace(/\r\n/g,'\n'));
-  const archive = await fetch(base+'/downloads/voltura-imdb-poster-browser-1.5.3.zip');
+  const {version}=JSON.parse(await readFile(path.join(root,'package.json'),'utf8'));
+  const zipPath=await page.getByRole('link',{name:'Download the extension ZIP'}).getAttribute('href');
+  assert.equal(zipPath,'downloads/voltura-imdb-poster-browser-'+version+'.zip');
+  const social=page.locator('meta[property="og:image"]');
+  assert.equal(await social.getAttribute('content'),'https://imdb.voltura.se/assets/social-card.jpg?v='+version);
+  assert.equal(await page.locator('meta[name="twitter:image"]').getAttribute('content'),await social.getAttribute('content'));
+  const card=sharp(path.join(root,'assets/social-card.jpg'));
+  const info=await card.metadata();
+  assert.equal(info.width,1200);assert.equal(info.height,630);
+  const bg=await card.extract({left:0,top:0,width:40,height:630}).resize(1,1,{fit:'fill'}).raw().toBuffer();
+  assert.ok(Math.max(...bg)<70,'Social card text has a dark background');
+  const archive = await fetch(base+'/'+zipPath);
   assert.equal(archive.status,200);
   assert.ok(unzipSync(new Uint8Array(await archive.arrayBuffer()))['manifest.json']);
   await page.getByRole('link',{name:'Privacy',exact:true}).click();

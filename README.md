@@ -4,7 +4,7 @@ Browse a person's IMDb acting, writing, producing, and directing filmography as 
 
 **[Add to Chrome for free](https://chromewebstore.google.com/detail/voltura-imdb-poster-brows/enkeicnpgjfgaacchhbbdfhiblogekgb?utm_source=github&utm_medium=referral&utm_campaign=poster_browser_launch&utm_content=readme)** · [Watch the demo](https://imdb.voltura.se/#demo)
 
-Two free installation methods offer the same features: a standalone Chrome extension and the original Tampermonkey userscript.
+The Chrome Web Store currently offers 1.5.1. The manual ZIP and userscript offer 1.6.0 with department filters, accent-insensitive title and character search, and optional Rotten Tomatoes lookups.
 
 ## Standalone Chrome extension
 
@@ -20,7 +20,7 @@ If you’ve used the poster browser, [leave an honest review in the Chrome Web S
 
 ### Manual installation (alternative)
 
-1. Download [version 1.5.3](https://imdb.voltura.se/downloads/voltura-imdb-poster-browser-1.5.3.zip) and extract the ZIP into a folder you will keep.
+1. Download [version 1.6.0](https://imdb.voltura.se/downloads/voltura-imdb-poster-browser-1.6.0.zip) and extract the ZIP into a folder you will keep.
 2. Open `chrome://extensions`, enable **Developer mode**, select **Load unpacked**, and choose the extracted folder containing `manifest.json`.
 3. Open or refresh an IMDb person page and click **Browse posters**.
 
@@ -44,12 +44,13 @@ If the button does not appear, check that Tampermonkey and the script are enable
 ## How to use
 
 - The **Poster grid** opens by default. Use **↑** / **↓** to scroll, or scroll normally. Select a poster to open it on its own.
-- In the single-poster view, use **←** / **→**, the large arrows, or swipe to browse. The full-height areas on either side of the poster are clickable and highlight in gold on hover. **Home** and **End** jump to the first and last title.
-- Search by title, choose **Movies** or **All credits**, and sort by newest, oldest, title, **IMDb rating ↓**, or **Rotten Tomatoes rating ↓**. Highest IMDb rating is the default. Unrated titles appear last when sorting by rating, including films with a 0% RT score above those without a score.
+- In the single-poster view, use **←** / **→**, the large arrows, or swipe to browse. The full-height areas beside the poster stay clickable. A compact gold circle highlights the arrow on hover. Returning to the grid restores the current poster and keyboard focus. **Home** and **End** jump to the first and last title.
+- In 1.6, filter by Acting, Writing, Producing or Directing when multiple departments are available. Shared titles count once. Search by title, original title or character without needing accents. Most rated appears when every rated title has an exact vote count.
+- Choose **Movies** or **All credits**, and sort by newest, oldest, title, **IMDb rating ↓**, or **Rotten Tomatoes rating ↓**. Highest IMDb rating is the default. Unrated titles appear last when sorting by rating, including films with a 0% RT score above those without a score.
 - Posters that are missing or fail to load show the title and year instead.
-- Compact Rotten Tomatoes score links sit beside the year and IMDb score below posters, with a red tomato for **Fresh** (60% or higher) and a green splat for **Rotten** (below 60%). Hover for the full meaning. Links appear only when a critic score is available. Ratings normally load as posters come into view and are cached for 24 hours. Choosing **Rotten Tomatoes rating ↓** loads ratings for all matching titles and updates their order as results arrive; progress appears above the posters. Matches require the same title and release year.
+- Compact Rotten Tomatoes score links sit beside the year and IMDb score below posters, with a red tomato for **Fresh** (60% or higher) and a green splat for **Rotten** (below 60%). Hover for the full meaning. Links appear only when a critic score is available. Ratings normally load as posters come into view and are cached for 24 hours. Choosing **Rotten Tomatoes rating ↓** loads ratings for all matching titles and updates their order as results arrive; progress appears above the posters. Matches require the same title, release year and compatible type. In 1.6, use RT on or RT off to change the saved preference. Failed lookups can be retried in place.
 - Remaining acting, writing, producing, and directing credits load automatically when you open the poster browser. Progress appears above the posters.
-- Click **Open movie** to open the title's IMDb page in a new tab. Press **Esc** or click **×** to close the browser.
+- Click **Open on IMDb** to open the title's IMDb page in a new tab. Press **Esc** or click **×** to close the browser.
 
 Each poster shows the person’s credit categories and available role details in both views. Titles shared by several categories appear once.
 
@@ -73,7 +74,7 @@ The build generates `dist/extension/` for unpacked testing, a versioned ZIP and 
 
 The product website publishes automatically from `main` through GitHub Pages, independently of Chrome Web Store review. Website-only changes do not require uploading or resubmitting the extension.
 
-The page includes a locally hosted captioned demo, responsive WebP previews, software metadata, and a sitemap advertised in `robots.txt`. Run `npm run build:site-media` after replacing the original preview PNG. Store links use `utm_source=imdb.voltura.se`, `utm_medium=referral`, and `utm_campaign=website` for campaign attribution in the store dashboard; no website analytics script is added.
+The page includes a locally hosted captioned demo, responsive WebP previews, software metadata, and a sitemap advertised in `robots.txt`. Run `npm run preview` for the local site and [interactive sample](http://127.0.0.1:4176/name/nm0000108/#grid). `npm run build:demo` captures the actual shared UI with sample credits and generates the social card and preview images. Set `FFMPEG_PATH` to include the captioned MP4. `npm run build:promo` regenerates the store tiles. Store links use `utm_source=imdb.voltura.se`, `utm_medium=referral`, and `utm_campaign=website` for campaign attribution in the store dashboard; no website analytics script is added.
 
 The **Website checks** GitHub workflow runs browser checks for website changes and every Monday at 07:00 UTC. Its weekly and manual runs also check the published page, sitemap, privacy page, and media URLs. Run `npm run check:public-site` for an immediate live check. These checks measure availability and page correctness, not traffic, search rankings, or user growth.
 

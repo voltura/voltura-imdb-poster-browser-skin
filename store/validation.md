@@ -1,3 +1,17 @@
+# 1.6.0 candidate validation
+
+21 December 2026, Windows, Node 26.15.1 and Playwright 1.65.0.
+
+- Rebuilding twice produced the same 21,071-byte ZIP. Both the dist and manual download archives have SHA-256 `20625a24f8b339c7e007ab99d793b9dbb8bc038954245a00df5204d8872961d3`. Manifest scope and permissions are unchanged.
+- All 13 unit tests, 12 existing browser scenarios and 11 additional regression scenarios passed with the packaged code and controlled transport. Tests include same-title poster handling, localized labels, asynchronous pagination, multi-role credits, search aliases, 500 titles, stable selection and focus, short windows, SVG alignment, small hover highlights, RT outage recovery and preference changes across tabs.
+- In the same local six-input probe with 500 synthetic titles and unchanged matches, input plus forced layout took 2–5 ms (previously 65–154 ms). Adding unrelated page content changed no grid children for 135 and 500 titles.
+- A separate 1.6.0 packaged Chromium integration check used an intercepted IMDb person document with The Fifth Element. Real image requests returned 300 and 700 pixel posters. The real extension worker returned the correct 71% critic score. The sample preview uses a fixed set of credits and scores, separate from this integration check.
+- Regular Chrome was used to inspect live IMDb page structure and the previously installed experience. Clean automated IMDb browsing was blocked by HTTP 403 or a human verification challenge. No full 1.6.0 live IMDb pass, real Tampermonkey installation, or assistive technology session is claimed.
+- Website checks passed at widths of 1280, 720, 390 and 320 CSS pixels. Verified the preview and install action, anchored sections, ZIP path, copied userscript, privacy page and social image background. Visually inspected the 1200 × 630 JPEG and the captioned demo. FFmpeg decoded the complete video.
+- Two independent review passes covered the changes. Fixes include late controls, invalidation of stale rows, merging repeated roles, valid empty Rotten Tomatoes pages, background preference updates, separating promo generation tasks and identifying the store and manual versions.
+
+## Historical validation
+
 # Validation — extension 1.5.1
 
 Date: 1 November 2026.

@@ -6,6 +6,7 @@
   const cache = new Map();
   try {
     const saved = await chrome.storage.local.get(null);
+    if (saved['ratings-enabled'] === false) cache.set('ratings-enabled', false);
     const expired = [];
     for (const [key, value] of Object.entries(saved)) {
       if (!/^rt:tt\d+$/.test(key)) continue;
@@ -15,12 +16,17 @@
     if (expired.length) chrome.storage.local.remove(expired).catch(() => {});
   } catch { /* Local caching is optional. */ }
 
+  let onPreference;
+  function GM_addValueChangeListener(key, listener) {
+    if (key === 'ratings-enabled') onPreference = listener;
+  }
   chrome.storage.onChanged.addListener((changes, area) => {
     if (area !== 'local') return;
     for (const [key, change] of Object.entries(changes)) {
-      if (!/^rt:tt\d+$/.test(key)) continue;
-      if (change.newValue) cache.set(key, change.newValue);
+      if (key !== 'ratings-enabled' && !/^rt:tt\d+$/.test(key)) continue;
+      if (change.newValue !== undefined) cache.set(key, change.newValue);
       else cache.delete(key);
+      if (key === 'ratings-enabled') onPreference?.(key, change.oldValue, change.newValue, true);
     }
   });
   function GM_getValue(key, fallback) { return cache.has(key) ? cache.get(key) : fallback; }

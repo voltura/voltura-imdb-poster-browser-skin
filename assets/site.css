@@ -329,6 +329,24 @@ footer p { flex: 1 1 32rem; max-width: 78ch; margin-inline-end: auto; }
   .hero .subtle { margin-top: 8px; font-size: .75rem; }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
+html {scroll-behavior:smooth}
+.enlarge {display:block;cursor:zoom-in;border-radius:12px}
+.enlarge:hover img {border-color:var(--accent)}
+.help h2 {font-size:1.55rem;margin-bottom:12px;letter-spacing:-.03em}
+.help details,.demo details {border-top:1px solid var(--line)}
+.help p {margin-bottom:18px}
+.demo summary {color:var(--accent)}
+@media(max-width:720px) {
+  .hero {gap:14px;padding-block:18px}
+  .hero .intro {margin-top:12px;line-height:1.4}
+  .hero .actions {margin-top:14px}
+}
+.versions {font-size:.8125rem;color:var(--muted);margin-top:4px}
+.versions a,.section-intro p a {color:var(--accent)}
+#manual {scroll-margin-top:24px}
+@media (max-width:720px) and (max-height:700px) {
+  .hero {gap:10px;padding-block:12px}
+  .hero .intro {margin-top:8px}
+  .hero .subtle {margin-top:6px}
+  .hero .actions {margin-top:10px}
 }

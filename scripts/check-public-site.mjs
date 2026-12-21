@@ -27,6 +27,14 @@ const assets = new Set([...home.matchAll(/(?:src|poster)="([^"?#]+)(?:[^\"]*)"/g
   .map(match => match[1]).filter(value => !value.startsWith('https:')));
 for (const match of home.matchAll(/assets\/poster-browser-\d+\.webp/g)) assets.add(match[0]);
 for (const asset of assets) await request(new URL(asset, base), 'HEAD');
+for (const path of ['assets/social-card.jpg', 'imdb-poster-browser.user.js']) await request(new URL(path,base),'HEAD');
+const download=home.match(/href="(downloads\/voltura-imdb-poster-browser-[\d.]+\.zip)"/)?.[1];
+assert.ok(download,'Manual download is linked');
+const zip=await request(new URL(download,base));
+const {unzipSync,strFromU8}=await import('fflate');
+const files=unzipSync(new Uint8Array(await zip.arrayBuffer()));
+const manifest=JSON.parse(strFromU8(files['manifest.json']));
+assert.equal(download,'downloads/voltura-imdb-poster-browser-'+manifest.version+'.zip');
 const verification = await (await request(new URL('google73b3a93076426b87.html', base))).text();
 assert.equal(verification.trim(), 'google-site-verification: google73b3a93076426b87.html');
 console.log(`PASS public website: metadata, campaign links, ${urls.length} sitemap pages and ${assets.size} media files.`);

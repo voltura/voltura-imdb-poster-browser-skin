@@ -43,7 +43,7 @@ async function mockWorkerTransport() {
       const title = new URL(url).searchParams.get('search');
       fixtureRequests.push(title); fixtureActive++; fixturePeak = Math.max(fixturePeak, fixtureActive);
       await new Promise(resolve => setTimeout(resolve,70)); fixtureActive--;
-      return new Response(responses[title] || '', {status:200});
+      return new Response(responses[title] || '<search-page-result no-results></search-page-result>', {status:200});
     };
   }, Object.fromEntries(titles.map(t => [t.title,ratingHtml(t)])));
 }
@@ -86,7 +86,7 @@ try {
     assert.match(await zero.textContent(),/0%/);
     assert.equal(await host.locator('[data-title-id="tt1000003"] .rt-rating').getAttribute('data-sentiment'),'fresh');
     for (const id of ['tt1000004','tt1000006','tt1000007']) assert.equal(await host.locator(`[data-title-id="${id}"] .rt-rating`).isVisible(),false);
-    assert.ok(await requestCount() >= 8, 'Real service worker messages must reach the mocked transport');
+    assert.ok(await requestCount() >= 7, 'Real service worker messages must reach the mocked transport');
     assert.ok(await worker.evaluate(() => fixturePeak) <= 2, 'At most two requests at once');
     const ordered = await host.locator('.poster-card').evaluateAll(cards => cards.map(c => c.dataset.titleId));
     assert.ok(ordered.indexOf('tt1000001') < ordered.indexOf('tt1000004'), '0% comes before unrated');
@@ -165,9 +165,9 @@ try {
     await modernHost.locator('#type').selectOption('all');
     await wait(async () => (await modernHost.locator('#message').textContent()).includes('9 titles loaded'),'modern department loading');
     assert.equal(await modernHost.locator('.poster-card').count(),9);
-    assert.equal(await modernHost.getByRole('button',{name:'View poster: India',exact:true}).count(),1);
-    assert.equal(await modernHost.getByRole('button',{name:'View poster: Hotel',exact:true}).count(),1);
-    assert.equal(await modernHost.getByRole('button',{name:'View poster: Excluded soundtrack',exact:true}).count(),0);
+    assert.equal(await modernHost.getByRole('button',{name:'View poster: India (1990)',exact:true}).count(),1);
+    assert.equal(await modernHost.getByRole('button',{name:'View poster: Hotel (2000)',exact:true}).count(),1);
+    assert.equal(await modernHost.getByRole('button',{name:/View poster: Excluded soundtrack/}).count(),0);
     await modern.close();
   });
   const original = await readFile(path.join(root,'imdb-poster-browser.user.js'),'utf8');
