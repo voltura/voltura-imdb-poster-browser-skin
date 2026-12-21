@@ -1,19 +1,20 @@
-# Chrome Web Store publication — 1.5.1
+# Chrome Web Store publication — 1.6.0
 
 ## Status
 
 - Extension ID: `enkeicnpgjfgaacchhbbdfhiblogekgb`.
-- Review status: **Approved and published**, confirmed by the owner on **2 November 2026**; version **1.5.1**.
+- Google confirmed submission of **1.6.0** on **21 December 2026 at 02:57 CET**. The dashboard showed **Pending review** with automatic publication enabled after approval.
+- **1.5.1** remained the published version at submission. The owner confirmed its publication on **2 November 2026**.
 - Public listing: https://chromewebstore.google.com/detail/voltura-imdb-poster-brows/enkeicnpgjfgaacchhbbdfhiblogekgb
-- Resubmitted on **1 November 2026 at approximately 21:51 CET** with the global promo video and both promo tiles, after the owner requested cancellation of the earlier review. Google confirmed the new submission; automatic publication after approval remained checked.
+- The 1.6.0 submission updated the summary, description, both promo tiles, storage justification and test instructions. It retained the two live IMDb screenshots and the global promo video from the 1.5.1 submission on 1 November 2026.
 - Product developer: Voltura AB.
 - Distribution: **free of charge**, **public**, **all regions**. **Publish automatically after review** was checked when submitting.
-- Package: `downloads/voltura-imdb-poster-browser-1.5.1.zip` (published). The candidate is `dist/voltura-imdb-poster-browser-1.6.0.zip` after `npm run build`.
+- The submitted package `dist/voltura-imdb-poster-browser-1.6.0.zip` matches the [manual download](https://imdb.voltura.se/downloads/voltura-imdb-poster-browser-1.6.0.zip).
 - Publisher dashboard: https://chrome.google.com/webstore/devconsole/875eeba0-33ce-400d-b5d0-5b5b68abd0be/enkeicnpgjfgaacchhbbdfhiblogekgb/edit
 
 Update this status only after the dashboard confirms an upload or submission. Do not describe the product as available in the store until the public listing is accessible.
 
-## Listing draft for 1.6.0
+## Submitted listing for 1.6.0
 
 Name: **Voltura IMDb Poster Browser**
 
@@ -65,9 +66,7 @@ Submitted data disclosure: **Website content**. IMDb credit data and Rotten Toma
 
 ## Reviewer instructions
 
-No credentials or special setup are required. Install the extension, then open https://www.imdb.com/name/nm0000108/ (Luc Besson) or https://www.imdb.com/name/nm0000541/ (Bette Midler), refresh if the page was already open, and click Browse posters at the bottom right.
-
-Verify the default poster grid and IMDb ordering, role, title, character and Movies/All credits filters, RT on/off, available sort options, automatic credit loading and credit roles. Select a poster, use arrow keys or side arrows, Home/End, open IMDb/Rotten Tomatoes links, and close with Escape. Rotten Tomatoes scores require network access and matching third-party results; missing scores are expected for unmatched titles.
+No login or setup required. Open https://www.imdb.com/name/nm0000108/ (Luc Besson) or https://www.imdb.com/name/nm0000541/ (Bette Midler). Refresh existing tabs. Click Browse posters at bottom right. Try role filters, title/character search, Movies/All credits, RT on/off, sorting and automatic loading. Select a poster, test arrows, Home/End, score links and Escape. RT scores need network access and a matching title and year. Missing scores are expected.
 
 ## Publication checklist
 

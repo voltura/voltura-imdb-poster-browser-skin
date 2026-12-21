@@ -1,4 +1,4 @@
-# 1.6.0 candidate validation
+# 1.6.0 release validation
 
 21 December 2026, Windows, Node 26.15.1 and Playwright 1.65.0.
 
@@ -9,6 +9,9 @@
 - Regular Chrome was used to inspect live IMDb page structure and the previously installed experience. Clean automated IMDb browsing was blocked by HTTP 403 or a human verification challenge. No full 1.6.0 live IMDb pass, real Tampermonkey installation, or assistive technology session is claimed.
 - Website checks passed at widths of 1280, 720, 390 and 320 CSS pixels. Verified the preview and install action, anchored sections, ZIP path, copied userscript, privacy page and social image background. Visually inspected the 1200 × 630 JPEG and the captioned demo. FFmpeg decoded the complete video.
 - Two independent review passes covered the changes. Fixes include late controls, invalidation of stale rows, merging repeated roles, valid empty Rotten Tomatoes pages, background preference updates, separating promo generation tasks and identifying the store and manual versions.
+
+- GitHub Pages deployed commit `2d9f6f3`. Extension and website checks passed. The public homepage, privacy page, userscript, social image, MP4 and ZIP matched the release files.
+- The Chrome Web Store confirmed submission of 1.6.0 on 21 December 2026. The dashboard showed **Pending review** and listed 1.5.1 as published.
 
 ## Historical validation
 
