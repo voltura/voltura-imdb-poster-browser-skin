@@ -64,7 +64,6 @@
             <a class="demo-link" href="#demo">Watch demo <span aria-hidden="true">↓</span></a>
           </div>
           <p class="subtle">Free for desktop Chrome · No account needed.</p>
-          <p class="versions">Store 1.5.1 · <a href="#manual">Try 1.6.0 with role filters</a></p>
         </div>
         <figure class="preview">
           <a class="enlarge" href="assets/poster-browser.png?v=1.6.0" aria-label="Enlarge the sample poster grid" target="_blank" rel="noopener">
@@ -94,7 +93,7 @@
       <section class="split section" id="install" aria-labelledby="install-title">
         <div class="section-intro">
           <h2 id="install-title">Install on Chrome</h2>
-          <p>Store version 1.5.1 updates automatically. For the new controls shown in the demo, use the <a href="#manual">1.6.0 ZIP</a> or <a href="#userscript-install">userscript</a>.</p>
+          <p>Install from the Chrome Web Store for automatic updates. Prefer to install it yourself? Use the <a href="#manual">manual ZIP</a> or the <a href="#userscript-install">Tampermonkey userscript</a>.</p>
           <a class="button" href="https://chromewebstore.google.com/detail/voltura-imdb-poster-brows/enkeicnpgjfgaacchhbbdfhiblogekgb?utm_source=imdb.voltura.se&amp;utm_medium=referral&amp;utm_campaign=website">Add to Chrome <span aria-hidden="true">↗</span></a>
         </div>
         <ol class="steps">
@@ -109,8 +108,8 @@
           <details><summary>What does IMDb Poster Browser do?</summary><p>It adds a <strong>Browse posters</strong> button to IMDb person pages. Open it to explore acting, writing, producing, and directing credits in a poster grid or one poster at a time. Filter by role, search titles or characters and sort by rating, release year or title. Most rated appears when IMDb supplies vote counts for every rated title.</p></details>
           <details><summary>Is the Chrome extension free?</summary><p>Yes. Voltura IMDb Poster Browser is free, with no account, subscription, or API key required. Install it from the <a href="https://chromewebstore.google.com/detail/voltura-imdb-poster-brows/enkeicnpgjfgaacchhbbdfhiblogekgb?utm_source=imdb.voltura.se&amp;utm_medium=referral&amp;utm_campaign=website">Chrome Web Store</a>.</p></details>
           <details><summary>Does it work on a phone?</summary><p>The Chrome extension is for Chrome on a computer. Chrome on Android and iPhone does not support installing this extension.</p></details>
-          <details><summary>Why are some Rotten Tomatoes scores missing?</summary><p>Scores appear when a Rotten Tomatoes result matches the film’s title and release year. Ratings load as posters come into view. Sorting by Rotten Tomatoes loads ratings for all matching titles. Unavailable scores stay hidden. If requests fail, select Retry RT. In 1.6.0, use RT on to turn off further lookups.</p></details>
-          <details><summary>Do I need Tampermonkey?</summary><p>No. The standalone extension updates through Chrome. The <a href="#userscript-install">Tampermonkey userscript</a> also offers the new 1.6.0 features.</p></details>
+          <details><summary>Why are some Rotten Tomatoes scores missing?</summary><p>Scores appear when a Rotten Tomatoes result matches the film’s title and release year. Ratings load as posters come into view. Sorting by Rotten Tomatoes loads ratings for all matching titles. If requests fail, select <strong>Retry RT</strong>. To hide scores and stop new lookups, switch <strong>RT on</strong> to <strong>RT off</strong>.</p></details>
+          <details><summary>Do I need Tampermonkey?</summary><p>No. The Chrome extension works on its own. If you already use Tampermonkey, you can install the <a href="#userscript-install">userscript</a> instead. Keep only one copy enabled.</p></details>
           <details><summary>What data does it use?</summary><p>The extension processes IMDb filmography content and stores rating matches locally. When RT is enabled, eligible title queries go directly to Rotten Tomatoes to retrieve critic scores. Your search text stays in the browser. Read the <a href="privacy.html">privacy policy</a> for details.</p></details>
         </div>
       </section>
@@ -129,7 +128,7 @@
       </section>
       <aside class="help"><h2>Updates and troubleshooting</h2>
         <details><summary>Chrome Web Store updates</summary><p><strong>Chrome Web Store extension:</strong> Chrome updates it automatically. If you previously installed the ZIP, remove or disable that unpacked copy at <code>chrome://extensions</code>, install from the store, and refresh IMDb. Removing the old copy also removes its cached ratings.</p></details>
-        <details id="manual"><summary>Install or update the manual ZIP</summary><p><strong>Manual installation:</strong> version 1.6.0 includes role filters, character search and an RT switch. <a href="downloads/voltura-imdb-poster-browser-1.6.0.zip" download>Download the extension ZIP</a>, extract it to a folder you’ll keep, then open <code>chrome://extensions</code>, enable <strong>Developer mode</strong>, and select <strong>Load unpacked</strong>. Choose the folder containing <code>manifest.json</code>. To update, extract the latest ZIP into the same folder, reload the extension, and refresh IMDb.</p></details>
+        <details id="manual"><summary>Install or update the manual ZIP</summary><p><a href="downloads/voltura-imdb-poster-browser-1.6.0.zip" download>Download the extension ZIP</a> (version 1.6.0) and extract it to a folder you’ll keep. Open <code>chrome://extensions</code>, enable <strong>Developer mode</strong>, and select <strong>Load unpacked</strong>. Choose the folder containing <code>manifest.json</code>. To update, extract the latest ZIP into the same folder, reload the extension, and refresh IMDb.</p></details>
         <details><summary>Update the userscript</summary><p><strong>Userscript:</strong> copy the latest script above, open your existing IMDb Poster Browser script in Tampermonkey, replace its contents, and save with <kbd>Ctrl</kbd> + <kbd>S</kbd>. Keep only one copy enabled, then refresh IMDb.</p></details>
         <details><summary>Rating requests and cache</summary><p>When enabled, both versions load Rotten Tomatoes ratings as posters come into view and cache them for 24 hours. Sorting by Rotten Tomatoes loads ratings for all matching titles; progress appears above the posters.</p></details>
         <details><summary>Troubleshoot a missing button</summary><p>Can’t see the button? For the extension, check that it is enabled and allowed to run on IMDb, then refresh. For the userscript, check that it is enabled, Allow User Scripts is on, and Tampermonkey can run on IMDb. <a href="https://www.tampermonkey.net/faq.php#Q209">Tampermonkey permission help ↗</a></p></details>

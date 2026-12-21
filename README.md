@@ -4,13 +4,11 @@ Browse a person's IMDb acting, writing, producing, and directing filmography as 
 
 **[Add to Chrome for free](https://chromewebstore.google.com/detail/voltura-imdb-poster-brows/enkeicnpgjfgaacchhbbdfhiblogekgb?utm_source=github&utm_medium=referral&utm_campaign=poster_browser_launch&utm_content=readme)** · [Watch the demo](https://imdb.voltura.se/#demo)
 
-The Chrome Web Store currently offers 1.5.1. The manual ZIP and userscript offer 1.6.0 with department filters, accent-insensitive title and character search, and optional Rotten Tomatoes lookups.
+Filter by role, search for titles or characters without typing accents, and compare IMDb and Rotten Tomatoes scores side by side. You can turn off Rotten Tomatoes lookups at any time.
 
 ## Standalone Chrome extension
 
-Version **1.5.1 is now available on the [Chrome Web Store](https://chromewebstore.google.com/detail/voltura-imdb-poster-brows/enkeicnpgjfgaacchhbbdfhiblogekgb)**, free of charge.
-
-1. Open the store listing and click **Add to Chrome**.
+1. Open the [Chrome Web Store listing](https://chromewebstore.google.com/detail/voltura-imdb-poster-brows/enkeicnpgjfgaacchhbbdfhiblogekgb) and click **Add to Chrome**.
 2. Confirm with **Add extension**.
 3. Open or refresh an IMDb person page and click **Browse posters**.
 

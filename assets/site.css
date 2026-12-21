@@ -341,8 +341,7 @@ html {scroll-behavior:smooth}
   .hero .intro {margin-top:12px;line-height:1.4}
   .hero .actions {margin-top:14px}
 }
-.versions {font-size:.8125rem;color:var(--muted);margin-top:4px}
-.versions a,.section-intro p a {color:var(--accent)}
+.section-intro p a {color:var(--accent)}
 #manual {scroll-margin-top:24px}
 @media (max-width:720px) and (max-height:700px) {
   .hero {gap:10px;padding-block:12px}
