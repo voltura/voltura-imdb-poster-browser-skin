@@ -1,7 +1,7 @@
 import {createServer} from 'node:http';
 import {readFile} from 'node:fs/promises';
 import {extname} from 'node:path';
-const mime={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml','.webp':'image/webp','.zip':'application/zip','.mp4':'video/mp4'};
+const mime={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml','.webp':'image/webp','.zip':'application/zip','.mp4':'video/mp4','.vtt':'text/vtt'};
 const preview=`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Luc Besson · Poster Browser preview</title>
 <style>body{background:#121215;color:#fff;font:18px/1.6 system-ui;margin:0}main{max-width:740px;margin:12vh auto;padding:32px}h1{font-size:clamp(36px,6vw,78px);line-height:1;margin:24px 0}strong,a{color:#f5c518}p{color:#bebec6;max-width:52ch}a{margin-right:22px}</style>
 <main><strong>VOLTURA &nbsp; / &nbsp; IMDb Poster Browser</strong><h1>Luc Besson</h1><p>Explore a sample of 18 credits with the new poster browser. Select <b>Browse posters</b> at the bottom right and try the Directing filter.</p><p>Local preview with sample scores and live poster images. External links open IMDb and Rotten Tomatoes.</p><a href="/">Product page</a><a href="/assets/social-card.jpg">Social preview</a></main>

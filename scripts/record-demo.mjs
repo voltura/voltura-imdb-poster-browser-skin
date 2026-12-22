@@ -88,7 +88,12 @@ try {
     await get('pointer').evaluate(el=>el.hidden=true);
     await page.mouse.move(0,0);await pause(3200);
     await context.close();
-    const run=spawnSync(process.env.FFMPEG_PATH,['-loglevel','error','-y','-ss','0.5','-i',await video.path(),'-an','-c:v','libx264','-pix_fmt','yuv420p','-crf','18','-movflags','+faststart','store/promo/voltura-imdb-poster-browser-promo.mp4'],{stdio:'inherit'});
+    const run=spawnSync(process.env.FFMPEG_PATH,[
+      '-loglevel','error','-y','-ss','0.5','-i',await video.path(),'-i','store/promo/demo-narration.m4a',
+      '-map','0:v:0','-map','1:a:0','-c:a','copy','-metadata:s:a:0','language=eng',
+      '-vf','tpad=stop_mode=clone:stop_duration=4','-shortest',
+      '-c:v','libx264','-pix_fmt','yuv420p','-crf','18','-movflags','+faststart','store/promo/voltura-imdb-poster-browser-promo.mp4'
+    ],{stdio:'inherit'});
     if(run.status!==0) throw Error('Could not encode demo');
   }
 } finally {await browser.close();server.close();}

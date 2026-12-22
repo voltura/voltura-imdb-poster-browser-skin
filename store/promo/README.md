@@ -6,4 +6,6 @@ Run `npm run build:demo` to capture the shared interface, render the 1200 × 630
 
 The website walkthrough runs the actual userscript against a fixed selection of public credits and rating examples in `tests/sample.js`. It loads poster images from IMDb’s image host. This sample is excluded from the extension. Keep the store screenshots from real IMDb pages separate.
 
+The recorder mixes in `demo-narration.m4a`, an English voice track generated locally with Kokoro 1.0 (`af_heart`). The website also offers verbatim English captions in `demo.en.vtt`. If you change the recorded scenes, check both against the new timing before publishing.
+
 The [YouTube demo](https://www.youtube.com/watch?v=s0SXxxa7KWM) shows the role filter, trailer button, poster navigation and return to the grid. Rebuilding local media does not update the uploaded video.

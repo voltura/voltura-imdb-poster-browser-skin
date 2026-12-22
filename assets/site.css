@@ -14,7 +14,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
-body { margin: 0; }
+body { margin: 0; overflow-x: clip; isolation: isolate; }
 a { color: inherit; text-underline-offset: .22em; }
 button { font: inherit; cursor: pointer; }
 img { display: block; max-width: 100%; height: auto; }
@@ -79,10 +79,59 @@ h1, h2, h3, p, figure { margin: 0; }
   font-weight: 550;
 }
 
-.site-nav a { text-decoration: none; }
+.site-nav a, .demo-link { text-decoration: none; }
 .site-nav a:hover, .demo-link:hover, footer a:hover { color: var(--accent); }
 .site-nav .source-link, .text-link { color: var(--accent); }
 .site-nav .source-link:hover, .text-link:hover { color: var(--accent-hover); }
+
+/* Voltura's two wave silhouettes, coloured here with gold instead of cyan. */
+.hero, footer { position: relative; }
+
+.waves {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: -74px calc(50% - 50vw) -52px;
+  overflow: clip;
+  background:
+    radial-gradient(ellipse at 29% 92%, #f5a5001a, transparent 46%),
+    radial-gradient(ellipse at 89% 19%, #f5c5181f, transparent 51%);
+  mask-image: linear-gradient(#0006, black 21%, black 84%, transparent),
+              linear-gradient(90deg, black 29%, #0005 38%, #0005 52%, black 79%);
+  mask-composite: intersect;
+}
+
+.waves::before, .waves::after {
+  content: "";
+  position: absolute;
+  inset: 0 -4% 0 -12%;
+  background: linear-gradient(100deg, #ffae00 10%, #ffe566 31%, #f59103 46%, #ffcb18 92%);
+  mask: url("wave-swell.webp") center / 100% 100% no-repeat;
+  opacity: .8;
+  transform-origin: 60% 65%;
+  animation: wave-drift 9s ease-in-out infinite alternate;
+}
+
+.waves::after {
+  background: linear-gradient(110deg, #ff8200 30%, #f5c518 53%, #ffe676 82%, #ffb000);
+  mask-image: url("wave-crest.webp");
+  animation-duration: 12s;
+  animation-direction: alternate-reverse;
+}
+
+@keyframes wave-drift {
+  from { transform: translateY(-1.3%) skewY(-1deg); }
+  to { transform: translateY(2.2%) skewY(1.7deg); }
+}
+
+footer .waves {
+  top: auto;
+  bottom: 0;
+  height: clamp(320px, 36vw, 560px);
+  opacity: .65;
+  mask-image: linear-gradient(90deg, transparent 36%, black 83%),
+              linear-gradient(transparent, black 34%, black 60%, transparent 90%);
+}
 
 .hero {
   display: grid;
@@ -134,6 +183,41 @@ h1 {
 
 .button:hover { background: var(--accent-hover); }
 .button:disabled { cursor: wait; opacity: .7; }
+
+.demo-link {
+  position: relative;
+  gap: .75em;
+  font-weight: 530;
+  white-space: nowrap;
+  transition: color .2s;
+}
+.demo-link svg { width: 1.35em; height: 1.35em; }
+
+@media (min-width: 741px) and (hover: hover) and (pointer: fine) {
+  .demo-link::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), #ff9700);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform .34s cubic-bezier(.22, 1, .36, 1);
+  }
+  .demo-link:is(:hover, :focus-visible)::after { transform-origin: left; transform: scaleX(1); }
+}
+
+@media (max-width: 740px), (hover: none), (pointer: coarse) {
+  .demo-link {
+    padding-inline: 14px;
+    border-radius: 11px;
+    background: #f5c51812;
+    transition: background-color .16s;
+  }
+  .demo-link:hover { color: inherit; }
+  .demo-link:active { background: #f5c51829; }
+}
+
 .subtle, figcaption { color: var(--muted); font-size: .8125rem; }
 .hero .subtle { margin-top: 12px; }
 
@@ -146,7 +230,7 @@ h1 {
 }
 
 .preview img { box-shadow: 0 16px 36px #0004; }
-.preview figcaption { margin-top: 9px; }
+.preview figcaption { margin-top: 9px; text-shadow: 0 1px 3px #000; }
 
 .features {
   display: grid;
@@ -280,7 +364,7 @@ footer p { flex: 1 1 32rem; max-width: 78ch; margin-inline-end: auto; }
 
 @media (min-width: 900px) {
   .hero {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr);
+    grid-template-columns: minmax(302px, 1fr) minmax(0, 2.1fr);
     align-items: center;
     column-gap: clamp(28px, 3.5vw, 52px);
   }
@@ -296,6 +380,7 @@ footer p { flex: 1 1 32rem; max-width: 78ch; margin-inline-end: auto; }
 
 @media (max-width: 720px) {
   .wrap { width: calc(100% - 32px); }
+  .hero .waves { top: -62px; }
   .site-header { min-height: 62px; }
   .hero { padding-block: 28px; }
   .features { grid-template-columns: minmax(0, 1fr); gap: 16px; padding-block: 20px; }
@@ -303,6 +388,17 @@ footer p { flex: 1 1 32rem; max-width: 78ch; margin-inline-end: auto; }
   .features article + article { padding-top: 16px; border-inline-start: 0; border-top: 1px solid var(--line); }
   .split { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .demo .section-intro { padding-top: 0; }
+}
+
+@media (max-width: 899px) {
+  .hero .waves {
+    bottom: auto;
+    height: clamp(400px, 66vw, 485px);
+    mask-image: linear-gradient(transparent, #0003 44%, black 65%, transparent 94%),
+                linear-gradient(90deg, #0002 22%, #0006 67%, black 92%);
+  }
+  .hero .waves::before, .hero .waves::after { inset: 25% -8% 0 -40%; }
+  footer .waves { bottom: 55%; opacity: .32; }
 }
 
 @media (max-width: 520px) {
@@ -324,8 +420,8 @@ footer p { flex: 1 1 32rem; max-width: 78ch; margin-inline-end: auto; }
     column-gap: 12px;
     margin-top: 14px;
   }
-  .actions .button { padding-inline: 12px; }
-  .actions .button, .demo-link { font-size: .875rem; }
+  .actions .button, .demo-link { padding-inline: 8px; font-size: .875rem; }
+  .demo-link { gap: 6px; }
   .hero .subtle { margin-top: 8px; font-size: .75rem; }
 }
 

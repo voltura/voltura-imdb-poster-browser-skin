@@ -26,6 +26,7 @@ for (const url of urls) {
 const assets = new Set([...home.matchAll(/(?:src|poster)="([^"?#]+)(?:[^\"]*)"/g)]
   .map(match => match[1]).filter(value => !value.startsWith('https:')));
 for (const match of home.matchAll(/assets\/poster-browser-\d+\.webp/g)) assets.add(match[0]);
+for (const wave of ['crest','swell']) assets.add(`assets/wave-${wave}.webp`);
 for (const asset of assets) await request(new URL(asset, base), 'HEAD');
 for (const path of ['assets/social-card.jpg', 'imdb-poster-browser.user.js']) await request(new URL(path,base),'HEAD');
 const download=home.match(/href="(downloads\/voltura-imdb-poster-browser-[\d.]+\.zip)"/)?.[1];

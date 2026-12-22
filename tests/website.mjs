@@ -8,7 +8,7 @@ import sharp from 'sharp';
 import {unzipSync} from 'fflate';
 
 const root = fileURLToPath(new URL('../',import.meta.url));
-const mime = {'.html':'text/html','.css':'text/css','.js':'text/javascript','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml','.webp':'image/webp','.zip':'application/zip'};
+const mime = {'.html':'text/html','.css':'text/css','.js':'text/javascript','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml','.webp':'image/webp','.zip':'application/zip','.mp4':'video/mp4','.vtt':'text/vtt'};
 const server = createServer(async (request,response) => {
   const name = new URL(request.url,'http://localhost').pathname;
   const file = path.resolve(root,'.' + (name === '/' ? '/index.html' : name));
@@ -21,7 +21,7 @@ const base = `http://127.0.0.1:${server.address().port}`;
 const browser = await chromium.launch({headless:true});
 await mkdir(path.join(root,'output/playwright'),{recursive:true});
 try {
-  const context = await browser.newContext({permissions:['clipboard-read','clipboard-write']});
+  const context = await browser.newContext({permissions:['clipboard-read','clipboard-write'], reducedMotion:'reduce'});
   const page = await context.newPage();
   for (const viewport of [{width:1280,height:720},{width:720,height:800},{width:390,height:667},{width:320,height:568}]) {
     const {width,height} = viewport;
@@ -37,6 +37,8 @@ try {
       return {scrollWidth, overflowingElements};
     });
     assert.ok(layout.scrollWidth <= width,`Horizontal overflow at ${width}px: ${JSON.stringify(layout)}`);
+    const waves = await page.locator('.hero .waves').evaluate(el => el.getAnimations({subtree:true}).map(a => a.playState));
+    assert.deepEqual(waves, ['running','running']);
     const preview = page.getByRole('region',{name:'Find your next film.'}).getByRole('img');
     assert.ok(await preview.evaluate(img => img.complete && img.naturalWidth > 0),'The real product image loads');
     const previewBounds = await preview.boundingBox();
@@ -50,8 +52,20 @@ try {
   }
   await page.getByText('Install or update the manual ZIP',{exact:true}).click();
   assert.ok(await page.getByRole('link',{name:'Download the extension ZIP'}).isVisible());
-  await page.getByRole('link',{name:'Watch demo'}).click();
+  const video = page.locator('#demo video');
+  assert.ok(await video.evaluate(v => v.paused && v.currentTime === 0));
+  await video.evaluate(v => { v.textTracks[0].mode = 'showing'; });
+  const watch = page.getByRole('link',{name:'Watch demo'});
+  assert.equal(await watch.evaluate(el => getComputedStyle(el).textDecorationLine),'none');
+  await watch.click();
   assert.equal(new URL(page.url()).hash,'#demo');
+  await page.waitForFunction(() => document.querySelector('#demo video').currentTime > .1, null, {timeout:5000});
+  assert.ok(await video.evaluate(v => !v.paused && !v.muted && v.videoWidth > 0));
+  await page.waitForFunction(() => document.querySelector('#demo video').textTracks[0].cues?.length > 0, null, {timeout:5000});
+  await video.evaluate(v => v.pause());
+  await page.getByRole('link',{name:'Demo',exact:true}).press('Enter');
+  assert.ok(await video.evaluate(v => !v.paused));
+  await video.evaluate(v => v.pause());
   await page.getByRole('button',{name:'Copy userscript'}).click();
   await page.waitForFunction(() => document.getElementById('copy-status').textContent.length > 0);
   assert.match(await page.locator('#copy-status').textContent(),/Copied!/);
@@ -75,5 +89,5 @@ try {
   assert.match(await page.title(),/Privacy/);
   assert.equal(await page.getByRole('heading',{name:'Local cache and retention'}).isVisible(),true);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),true);
-  console.log('PASS first-screen preview and install action at laptop, tablet and phone sizes, demo navigation, both installation paths, clipboard copy, ZIP download and privacy navigation.');
+  console.log('PASS responsive preview, waves, demo playback and captions, both installation paths, clipboard copy, ZIP download and privacy navigation.');
 } finally {await browser.close(); await new Promise(resolve => server.close(resolve));}
