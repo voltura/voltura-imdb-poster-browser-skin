@@ -8,6 +8,7 @@
 - The same packaged build loaded 32 movies among 40 titles from Henry Cavill’s photo viewer. Stardust linked to vi4018471193. After ArrowRight and Escape the poster browser was closed and the original photo URL was unchanged.
 - The [GitHub release](https://github.com/voltura/voltura-imdb-poster-browser-skin/releases/tag/v1.7.0) includes the ZIP and its checksum. Extension checks, website checks and Pages deployment succeeded for commit 840e7fa. The published ZIP matched the SHA-256 above. The live homepage, privacy policy, userscript, social image and demo matched the release files.
 - Chrome Web Store confirmed submission at 14:41 CET on 22 December 2026. Package information showed 1.7.0 pending review and 1.6.0 published. Automatic publication was selected.
+- At 15:08 CET the same day, Google confirmed resubmission of the unchanged 1.7.0 package after the global promo video was replaced with the [narrated demo](https://youtu.be/KFiVdGlncsI). Automatic publication was selected. Reloading the dashboard confirmed the new video URL, 1.7.0 pending review and 1.6.0 published.
 
 # 1.6.0 release validation
 

@@ -8,4 +8,4 @@ The website walkthrough runs the actual userscript against a fixed selection of 
 
 The recorder mixes in `demo-narration.m4a`, an English voice track generated locally with Kokoro 1.0 (`af_heart`). The website also offers verbatim English captions in `demo.en.vtt`. If you change the recorded scenes, check both against the new timing before publishing.
 
-The [narrated YouTube demo](https://youtu.be/KFiVdGlncsI) shows the role filter, trailer button, poster navigation and return to the grid. The [video linked in the 1.7.0 store submission](https://youtu.be/s0SXxxa7KWM) has the same footage with on-screen captions only. Both uploads are unlisted. Rebuilding local media does not update them.
+The [narrated YouTube demo](https://youtu.be/KFiVdGlncsI) in the 1.7.0 Chrome Web Store submission shows the role filter, trailer button, poster navigation and return to the grid. The video is unlisted. Rebuilding local media does not update the upload.

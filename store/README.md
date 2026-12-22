@@ -3,9 +3,9 @@
 ## Status
 
 - Extension ID: `enkeicnpgjfgaacchhbbdfhiblogekgb`.
-- Google confirmed submission of **1.7.0** on **22 December 2026 at 14:41 CET**. The dashboard showed **Pending review** for 1.7.0 and **Published** for 1.6.0.
+- Google confirmed resubmission of **1.7.0** on **22 December 2026 at 15:08 CET**. The dashboard showed **Pending review** for 1.7.0 and **Published** for 1.6.0.
 - Public listing: https://chromewebstore.google.com/detail/voltura-imdb-poster-brows/enkeicnpgjfgaacchhbbdfhiblogekgb
-- The submission includes the updated package, listing description, two live IMDb screenshots, a captioned YouTube demo, host permission justification and reviewer instructions.
+- The submission includes the updated package, listing description, two live IMDb screenshots, a narrated YouTube demo with on-screen captions, host permission justification and reviewer instructions.
 - Product developer: Voltura AB.
 - Distribution: **free of charge**, **public**, **all regions**. **Publish automatically after review** was checked when submitting.
 - The submitted package `dist/voltura-imdb-poster-browser-1.7.0.zip` matches the [manual download](https://imdb.voltura.se/downloads/voltura-imdb-poster-browser-1.7.0.zip).
@@ -52,7 +52,7 @@ Privacy policy: https://imdb.voltura.se/privacy.html
 - Store icon: `dist/extension/icons/128.png`.
 - Screenshots: `store/screenshots/luc-besson-grid.jpg` and `store/screenshots/luc-besson-single.jpg` — actual standalone extension on live IMDb, at 1280 × 800. No userscript or fixture screenshots are used for the store listing.
 - Promotional assets: `store/promo/small-promo.png` (440 × 280), `store/promo/marquee-promo.png` (1400 × 560), and the captioned 720p website demo with a sample filmography. Original vectors and reproducible generation instructions are in `store/promo/README.md`.
-- Global promo video: https://www.youtube.com/watch?v=s0SXxxa7KWM — unlisted on the owner's Joakim Skoglund channel, embedding enabled. YouTube confirmed publication and completed copyright checks with no issues found.
+- The [global promo video](https://www.youtube.com/watch?v=KFiVdGlncsI) is unlisted on the owner's Joakim Skoglund channel. YouTube confirmed publication and completed copyright checks with no issues found.
 
 ## Privacy and permissions
 
