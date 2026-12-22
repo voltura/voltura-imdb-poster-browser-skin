@@ -29,7 +29,7 @@ try {
     section img{width:205px;height:304px;object-fit:cover;border-radius:10px;box-shadow:0 10px 24px #0008}
     section img:nth-child(3n+2){transform:translateY(-95px)}
   </style><main><header><img src="${base}/assets/favicon.svg" width="56">VOLTURA</header>
-  <h1>IMDb Poster<br>Browser</h1><p>Explore film credits by role.<br>Compare ratings at a glance.</p><footer>Free for Chrome &nbsp; · &nbsp; imdb.voltura.se</footer></main>
+  <h1>IMDb Poster<br>Browser</h1><p>Browse films by role.<br>Compare ratings. Play trailers.</p><footer>Free for Chrome &nbsp; · &nbsp; imdb.voltura.se</footer></main>
   <section>${[0,5,8,2,4,3,14,1,6].map(i=>'<img src="'+images[i]+'">').join('')}</section>`);
   await social.locator('section img').evaluateAll(imgs=>Promise.all(imgs.map(i=>i.decode())));
   await social.screenshot({path:'assets/social-card.jpg',quality:92});
@@ -76,10 +76,11 @@ try {
     await caption('Choose Directing to see the films Luc Besson directed.');
     await point(get('department'));await get('department').selectOption('director');await pause(2900);
     await caption('Select a poster to take a closer look.');
-    const film=ui.getByRole('button',{name:/View poster: The Fifth Element/});
+    const film=ui.getByRole('button',{name:/View poster: Léon: The Professional/});
     await point(film);await pause(1000);await film.click();await page.mouse.move(640,350);await get('poster').evaluate(i=>i.decode());
-    await caption('See the year, ratings and roles together.');
-    await pause(3100);await caption('Use the arrows or swipe to browse.');
+    await caption('Choose Play trailer to watch on IMDb in a new tab.');
+    await point(get('trailer'));await pause(2900);
+    await caption('Use the arrows or swipe to browse.');
     await point(get('next'));await get('next').click();await pause(3200);
     await caption('Return to the grid without losing your place.');
     await point(get('view'));await get('view').click();await pause(2900);

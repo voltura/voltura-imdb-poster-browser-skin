@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         IMDb Poster Browser
 // @namespace    voltura.imdb.poster-browser
-// @version      1.6.0
+// @version      1.7.0
 // @description  Browse acting, writing, producing and directing credits as posters without leaving an IMDb person's page.
 // @match        https://www.imdb.com/name/nm*
 // @match        https://imdb.com/name/nm*
@@ -76,11 +76,10 @@
       #viewer {height:100%;display:flex;flex-direction:column}
       #stage {flex:1;min-height:0;display:flex;align-items:center;justify-content:center;touch-action:pan-y;user-select:none}
       #stage img {max-width:calc(100% - 160px);max-height:100%;object-fit:contain;border-radius:6px;-webkit-user-drag:none}
-      #stage button {flex:1 0 80px;align-self:stretch;min-width:80px;font-size:80px;line-height:1;padding:0;border:0;border-radius:0;background:transparent;color:#ddd;transition:background-color .15s,color .15s}
-      #stage button {display:grid;place-items:center}
-      #stage svg {display:block;width:min(64px,95%);height:auto;aspect-ratio:1;border-radius:50%;transition:color .15s,background-color .15s}
-      #stage button:enabled:hover svg,#stage button:focus-visible svg {background:#f5c51824;color:#f5c518}
-      #stage button:enabled:active svg {background:#f5c51840;color:#f5c518}
+      #stage button {flex:1 0 80px;align-self:stretch;min-width:80px;display:grid;place-items:center;padding:0;border:0;background:transparent;color:#fff}
+      #stage svg {display:block;width:34px;height:50px;border:1px solid #ffffffb3;border-radius:4px;background:#12121273;transition:color .15s,background-color .15s}
+      #stage button:enabled:hover svg,#stage button:focus-visible svg {color:#f5c518}
+      #stage button:enabled:active svg {background:#333}
       #stage button:focus-visible {outline:none}
       #stage button:focus-visible svg {outline:2px solid #f5c518;outline-offset:-2px}
       #missing {max-width:400px;max-height:100%;flex:0 1 400px;min-width:0;width:auto}
@@ -88,8 +87,14 @@
       #title {font-size:22px;margin:0 0 5px}
       #meta {color:#c3c3cb;margin:0 0 4px}
       #role {color:#aaa;margin:0 0 12px;font-size:14px}
-      #open {display:inline-block;color:#111;background:#f5c518;text-decoration:none;border-radius:8px;padding:10px 18px;font-weight:650;min-height:44px}
-      #counter {font-size:14px;color:#aaa;margin-left:12px}
+      #actions {display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 12px}
+      #actions a {display:inline-flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;border-radius:8px;padding:9px 16px;font-weight:650;min-height:44px}
+      #open {color:#111;background:#f5c518}
+      #open:hover {background:#ffda50}
+      #trailer {color:#fff;border:1px solid #666;background:#262626}
+      #trailer svg {color:#f5c518}
+      #trailer:hover {background:#393939;border-color:#f5c518}
+      #counter {font-size:14px;color:#aaa;white-space:nowrap}
       [hidden] {display:none!important}
       .ratings,.credits,.rt-rating {font-size:13px}
       .rt-rating {min-height:26px}
@@ -139,6 +144,10 @@
         #stage button {min-width:40px;flex-basis:40px}
         #stage img {max-width:calc(100% - 80px)}
       }
+      @media(max-width:600px), (max-height:560px) {
+        #actions {gap:5px 8px}
+        #actions a {font-size:14px;padding:8px 10px}
+      }
       #filters {display:none}
       @media(max-height:560px) {
         dialog {width:100vw;height:100dvh;max-width:100vw;border:0;border-radius:0}
@@ -172,7 +181,7 @@
           <select id="department" aria-label="Filter by role"></select>
           <select id="type" aria-label="Title types"><option value="movie">Movies</option><option value="all">All credits</option></select>
           <select id="sort" aria-label="Sort posters"><option value="rating">IMDb rating ↓</option><option value="rt">Rotten Tomatoes rating ↓</option><option value="new">Newest first</option><option value="old">Oldest first</option><option value="title">Title A–Z</option></select>
-          <button type="button" id="scores" aria-label="Rotten Tomatoes scores" aria-pressed="true" title="Toggle Rotten Tomatoes scores and title lookups">RT on</button>
+          <button type="button" id="scores" aria-label="Rotten Tomatoes scores" aria-pressed="true" title="Toggle Rotten Tomatoes scores and lookups">RT on</button>
         </div>
         <div id="message">
           <span id="summary" role="status"></span><span id="progress"></span>
@@ -183,8 +192,21 @@
         <div id="content">
           <div id="grid" hidden></div>
           <div id="viewer" tabindex="-1">
-            <div id="stage"><button id="prev" type="button" aria-label="Previous poster"><svg aria-hidden="true" viewBox="0 0 64 64"><path d="M38 20L26 32L38 44" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><img id="poster" alt="" draggable="false"><div id="missing" class="placeholder" hidden></div><button id="next" type="button" aria-label="Next poster"><svg aria-hidden="true" viewBox="0 0 64 64"><path d="M26 20L38 32L26 44" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
-            <div id="details"><h3 id="title"></h3><div id="viewer-ratings"><p id="meta"></p><a id="rt" class="rt-rating" target="_blank" rel="noopener noreferrer"></a></div><p id="role"></p><a id="open" target="_blank" rel="noopener noreferrer">Open on IMDb ↗</a><span id="counter"></span></div>
+            <div id="stage">
+              <button id="prev" type="button" aria-label="Previous poster"><svg aria-hidden="true" viewBox="0 0 32 48"><path d="M18.5 19.5L14 24L18.5 28.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <img id="poster" alt="" draggable="false"><div id="missing" class="placeholder" hidden></div>
+              <button id="next" type="button" aria-label="Next poster"><svg aria-hidden="true" viewBox="0 0 32 48"><path d="M13.5 19.5L18 24L13.5 28.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            </div>
+            <div id="details">
+              <h3 id="title"></h3>
+              <div id="viewer-ratings"><p id="meta"></p><a id="rt" class="rt-rating" target="_blank" rel="noopener noreferrer"></a></div>
+              <p id="role"></p>
+              <div id="actions">
+                <a id="open" target="_blank" rel="noopener noreferrer">Open on IMDb ↗</a>
+                <a id="trailer" hidden target="_blank" rel="noopener noreferrer" title="Play trailer on IMDb in a new tab"><svg aria-hidden="true" width="12" height="14" viewBox="0 0 12 14"><path fill="currentColor" d="M1 1L11 7L1 13Z"/></svg>Play trailer</a>
+                <span id="counter"></span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -221,10 +243,12 @@
     return categoryIds[String(value).split('.').pop()] || Object.keys(labels).find(key=>labels[key].split('|').includes(label));
   }
   let snapshot, snapshotNode, snapshotText, groups;
+  let creditDocument=document, creditFrame;
+  const trailerIds=new Map();
   const rowSelector='li[data-testid^="cred_"],li[data-testid^="unrel_cred_"]';
   function creditGroups() {
     const groups = new Map(snapshot.groups);
-    for (const button of document.querySelectorAll('[id^="name-filmography-filter-"]')) {
+    for (const button of creditDocument.querySelectorAll('[id^="name-filmography-filter-"]')) {
       const id=button.id.slice('name-filmography-filter-'.length);
       const category=creditCategory(id) || creditCategory(button.textContent);
       if (category) groups.set(id,category);
@@ -235,7 +259,7 @@
     const value = (row.getAttribute('data-testid') || '').replace(/^(?:unrel_)?cred_/,'');
     return groups.get(value.slice(0,value.lastIndexOf('_'))) || [...groups].find(([id])=>value.startsWith(id+'_'))?.[1];
   }
-  const creditRows = () => [...document.querySelectorAll(rowSelector)].filter(row=>rowCategory(row,groups));
+  const creditRows = () => [...creditDocument.querySelectorAll(rowSelector)].filter(row=>rowCategory(row,groups));
   const creditText = t => Object.entries(t.credits).map(([category,roles])=>{
     const details=roles.filter(role=>![category,category==='director'?'directed by':category==='producer'?'produced by':''].includes(fold(role)));
     return creditLabels[category]+(details.length?': '+details.join(', '):'');
@@ -255,7 +279,7 @@
     } catch { return ''; }
   };
   function initialCredits() {
-    const node=document.getElementById('__NEXT_DATA__');
+    const node=creditDocument.getElementById('__NEXT_DATA__');
     if(snapshot && snapshotNode===node && snapshotText===node?.textContent) return snapshot;
     snapshotNode=node; snapshotText=node?.textContent;
     const found=new Map(), groups=new Map(Object.keys(creditLabels).map(key=>[key,key]));
@@ -273,6 +297,8 @@
           for (const credit of group.credits?.edges || []) {
             const node = credit.node, t = node.title;
             if (!/^tt\d+$/.test(t?.id)) continue;
+            // An explicit null means IMDb has no trailer. Expanded rows can omit the field entirely.
+            if(t.latestTrailer!==undefined && !trailerIds.get(t.id)) trailerIds.set(t.id,t.latestTrailer?.id || null);
             mergeCredit(found, {
               id:t.id, original:t.originalTitleText?.text, votes:t.ratingsSummary?.voteCount, title:t.titleText?.text || t.originalTitleText?.text || t.id,
               year:t.releaseYear?.year || '', type:t.titleType?.id || 'movie',
@@ -314,7 +340,7 @@
   function collect() {
     snapshot=initialCredits(); groups=creditGroups();
     const found=new Map(snapshot.found);
-    $('actor').textContent=snapshot.name || document.querySelector('h1')?.textContent || 'Filmography';
+    $('actor').textContent=snapshot.name || creditDocument.querySelector('h1')?.textContent || 'Filmography';
     for(const row of creditRows()) {
       const data=readRow(row);
       if(!data) continue;
@@ -529,7 +555,7 @@
   function status() {
     const n=filtered.length, all=$('type').value==='all';
     let summary=countText(n,all?'title':'movie')+' · '+countText(items.length)+' loaded';
-    if(!items.length && !loading) summary=document.querySelector(rowSelector)?
+    if(!items.length && !loading) summary=creditDocument.querySelector(rowSelector)?
       'No supported acting, writing, producing or directing credits found.':'Could not read IMDb credits.';
     else if(!n && !loading) summary+=(!all && !$('department').value && !$('search').value)?' · No movies. Try All credits.':' · No matching titles.';
     setText($('summary'),summary+(loading?' · Loading credits…':loadNotice));
@@ -626,6 +652,41 @@
       (focus.classList.contains('rt-rating') && !rt.hidden?rt:replacement.querySelector('button')).focus({preventScroll:true});
     }
   }
+  let trailerTimer, trailerRequest, trailerTitle;
+  function showTrailer(videoId) {
+    const link=$('trailer');
+    const available=typeof videoId==='string' && /^vi\d+$/.test(videoId);
+    if(!available) {
+      if(root.activeElement===link) $('open').focus({preventScroll:true});
+      link.removeAttribute('href');
+    } else link.href='https://www.imdb.com/video/'+videoId+'/';
+    link.hidden=!available;
+  }
+  function updateTrailer(id) {
+    if(id===trailerTitle && !trailerIds.has(id)) return;
+    trailerTitle=id;
+    clearTimeout(trailerTimer);
+    trailerRequest?.abort();
+    showTrailer(trailerIds.get(id));
+    if(!id || trailerIds.has(id)) return;
+    // Wait for browsing to pause before looking up a title missing from the initial credits.
+    trailerTimer=setTimeout(async()=>{
+      const request=trailerRequest=new AbortController();
+      const timeout=setTimeout(()=>request.abort(),10000);
+      try {
+        const response=await fetch('/title/'+id+'/',{mode:'same-origin',referrerPolicy:'no-referrer',signal:request.signal});
+        if(!response.ok) return;
+        const html=await response.text();
+        const json=html.match(/<script\b[^>]*\bid=["']__NEXT_DATA__["'][^>]*>([\s\S]*?)<\/script>/i)?.[1];
+        const title=JSON.parse(json || '{}').props?.pageProps?.aboveTheFoldData;
+        if(request.signal.aborted || title?.id!==id || !title.primaryVideos) return;
+        const trailer=title.primaryVideos.edges.find(({node})=>node.contentType?.id==='amzn1.imdb.video.contenttype.trailer');
+        trailerIds.set(id,trailer?.node.id || null);
+        showTrailer(trailer?.node.id);
+      } catch { /* Leave the title link usable if IMDb is unavailable. */ }
+      finally { clearTimeout(timeout); }
+    },250);
+  }
   function renderViewer() {
     const t=filtered[index], focus=root.activeElement;
     if(!t) return;
@@ -650,6 +711,7 @@
     rtObserver.disconnect();rtQueue.clear();
     $('grid').hidden=!gridMode;
     $('viewer').hidden=gridMode||!filtered.length;
+    updateTrailer($('viewer').hidden ? undefined : filtered[index]?.id);
     setText($('view'),gridMode?'Single poster':'Poster grid');
     $('view').disabled=!filtered.length && gridMode;
     if(gridMode) renderGrid();
@@ -719,7 +781,7 @@
   });
   const loadLabel=/^(see all|load more|show more|alle anzeigen|mehr laden|visa alla|visa fler|tout voir|voir tout|afficher plus|ver todo[s]?|mostrar m[aá]s|mostra tutt[io]|ver tudo)$/i;
   function loadTarget() {
-    for(const button of document.querySelectorAll('[aria-expanded="false"][aria-controls^="accordion-item-"]')) {
+    for(const button of creditDocument.querySelectorAll('[aria-expanded="false"][aria-controls^="accordion-item-"]')) {
       const id=button.getAttribute('aria-controls').match(/^accordion-item-(.+)-(Previous|Upcoming)$/)?.[1];
       if(groups.has(id)) return button;
     }
@@ -731,14 +793,55 @@
       }
     }
   }
+  function watchCredits() {
+    observer.disconnect();
+    observer.observe(creditDocument.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['src','data-testid','href']});
+  }
+  function resetCreditSource() {
+    observer.disconnect();
+    creditFrame?.remove();
+    creditFrame=null;
+    creditDocument=document;
+    snapshot=snapshotNode=snapshotText=undefined;
+    rowCache=new WeakMap();
+  }
+  // Photo pages have no filmography. Load the person's own page only while the wall is open
+  // so IMDb's existing "See all" controls can retrieve credits beyond the first batch.
+  async function loadPersonPage(path,current) {
+    resetCreditSource();
+    const frame=creditFrame=document.createElement('iframe');
+    frame.hidden=true;
+    frame.title='IMDb filmography';
+    frame.src=location.origin+path;
+    root.append(frame);
+    for(let n=0;n<100;n++) {
+      await new Promise(resolve=>setTimeout(resolve,150));
+      if(session!==current || !dialog.open) return;
+      const doc=frame.contentDocument;
+      if(!doc?.body || doc.readyState==='loading' || doc.location.pathname!==path) continue;
+      if(!doc.getElementById('__NEXT_DATA__') && !doc.querySelector(rowSelector)) continue;
+      creditDocument=doc;
+      watchCredits();
+      refresh();
+      return;
+    }
+    resetCreditSource();
+    throw new Error('Filmography unavailable');
+  }
   async function loadCredits() {
     if(loading || !dialog.open) return;
     loadNotice='';
     const current=session;
+    const personPath=location.pathname.match(/^(\/name\/nm\d+\/)(?:mediaviewer|mediaindex)(?:\/|$)/)?.[1];
     let button=loadTarget();
-    if(!button) {status();return;}
+    if(!button && (items.length || !personPath)) {status();return;}
     loading=true; status();
     try {
+      if(personPath && !items.length) {
+        await loadPersonPage(personPath,current);
+        if(session!==current || !dialog.open) return;
+        button=loadTarget();
+      }
       // A disappearing button alone is not proof that the next page has arrived.
       for(let attempts=0;button && attempts<60;attempts++) {
         const accordion=button.hasAttribute('aria-expanded');
@@ -782,7 +885,7 @@
     savedOverflow=document.documentElement.style.overflow;
     document.documentElement.style.overflow='hidden';
     dialog.showModal();
-    observer.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['src','data-testid','href']});
+    watchCredits();
     applyFilters(id);
     $('content').scrollTop=0; $('close').focus();
     loadCredits();
@@ -790,7 +893,8 @@
   $('launch').addEventListener('click',()=>open());
   $('close').addEventListener('click',()=>dialog.close());
   dialog.addEventListener('close',()=>{
-    session++;loading=false;observer.disconnect();rowCache=new WeakMap();rtObserver.disconnect();rtQueue.clear();
+    updateTrailer();
+    session++;loading=false;resetCreditSource();rtObserver.disconnect();rtQueue.clear();
     clearTimeout(rtResortTimer);rtResortTimer=null;clearTimeout(refreshTimer);refreshTimer=null;
     document.documentElement.style.overflow=savedOverflow;
     returnFocus?.focus?.({preventScroll:true});
@@ -829,6 +933,7 @@
   $('prev').addEventListener('click',()=>step(-1));$('next').addEventListener('click',()=>step(1));
   $('poster').addEventListener('error',()=>{$('poster').hidden=true;$('missing').hidden=false;});
   dialog.addEventListener('keydown',e=>{
+    if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End','Escape'].includes(e.key)) e.stopPropagation();
     if(e.target.matches('input,select'))return;
     if(gridMode) {
       if(e.key==='ArrowUp'||e.key==='ArrowDown') {e.preventDefault();$('content').scrollBy({top:e.key==='ArrowUp'?-160:160});}

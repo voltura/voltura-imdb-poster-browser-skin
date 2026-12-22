@@ -29,6 +29,7 @@ const many=(n,extra='',kind='movie')=>{
   const edges=Array.from({length:n},(_,i)=>{
     const node=credit({...titles[0],id:'tt'+(2000000+i),title:'Title '+(1000+i),type:kind},'Pilot');
     node.node.title.ratingsSummary.voteCount=i+1;
+    node.node.title.latestTrailer=i===1 ? {id:'vi123456'} : null;
     return node;
   });
   const props={pageProps:{aboveTheFold:{nameText:{text:'Test Filmography'}},mainColumnData:{released:{edges:[{node:{grouping:{groupingId:'actor'},credits:{edges}}}]}}}};
@@ -131,6 +132,7 @@ try {
     assert.equal(await $('counter').textContent(),'2 / 500');
   });
   await check('real image layout at short, narrow and desktop sizes',async()=>{
+    assert.equal(await $('trailer').isVisible(),true);
     for(const [width,height] of [[640,360],[900,500],[320,568],[390,667],[1280,720]]) {
       await page.setViewportSize({width,height});
       const close=await $('close').boundingBox(), icon=await $('close').locator('svg').boundingBox();
@@ -141,6 +143,8 @@ try {
       assert.ok(box.height>100 && box.width>60,JSON.stringify(box));
       assert.ok(await $('poster').evaluate(img=>img.naturalWidth>0));
       assert.equal(await $('content').evaluate(el=>el.scrollWidth>el.clientWidth),false);
+      assert.equal(await $('details').evaluate(el=>el.scrollWidth>el.clientWidth),false);
+      for(const id of ['open','trailer']) assert.ok((await $(id).boundingBox()).height>=44);
     }
   });
   await check('no rating requests for unsupported types, rating preference persists',async()=>{
@@ -188,12 +192,87 @@ try {
     await page.waitForTimeout(200);
     assert.equal(await next.evaluate(button=>getComputedStyle(button).backgroundColor),'rgba(0, 0, 0, 0)');
     const icon=await next.locator('svg').boundingBox();
-    assert.ok(icon.width<=64 && icon.height<=64);
-    assert.notEqual(await next.locator('svg').evaluate(svg=>getComputedStyle(svg).backgroundColor),'rgba(0, 0, 0, 0)');
+    assert.ok(icon.width<icon.height && icon.height<=64);
+    assert.deepEqual(await next.locator('svg').evaluate(svg=>{
+      const style=getComputedStyle(svg);
+      return [style.borderStyle,style.borderRadius,style.color];
+    }),['solid','4px','rgb(245, 197, 24)']);
     await next.click({position:{x:12,y:12}});
     assert.equal(await $('counter').textContent(),'2 / 10');
     await $('prev').click({position:{x:12,y:12}});
     assert.equal(await $('counter').textContent(),'1 / 10');
+  });
+  await check('photo viewer loads the correct person and expanded credits, then restores the same image',async()=>{
+    const url='https://www.imdb.com/name/nm0147147/mediaviewer/rm2862250241/?ref_=nm_ov_ph';
+    const profile='https://www.imdb.com/name/nm0147147/';
+    let loads=0;
+    await page.route(url,route=>route.fulfill({contentType:'text/html',body:`<title>Photo</title>
+      <script id="__NEXT_DATA__" type="application/json">{"props":{"pageProps":{"img":"rm2862250241"}}}</script>
+      <script>document.onkeydown=e=>{if(['ArrowRight','Escape'].includes(e.key)) location.hash='changed'}</script>`}));
+    await page.route(profile,route=>{
+      loads++;
+      return route.fulfill({contentType:'text/html',body:modernFixtureHtml()});
+    });
+    await page.goto(url);
+    await $('launch').waitFor();
+    assert.equal(loads,0);
+    await $('launch').click();
+    await host.locator('[data-title-id="tt1000009"]').waitFor();
+    assert.equal(loads,1);
+    assert.equal(await $('actor').textContent(),'Fixture Person');
+    assert.match(await message(),/9 titles loaded/);
+    await cards.first().click();
+    await page.keyboard.press('ArrowRight');
+    assert.equal(await $('title').textContent(),'Bravo');
+    await page.keyboard.press('Escape');
+    await host.locator('iframe').waitFor({state:'detached'});
+    assert.equal(page.url(),url);
+    await $('launch').click();
+    await $('close').click();
+    await host.locator('iframe').waitFor({state:'detached'});
+    assert.equal(page.url(),url);
+  });
+  await check('trailers use credit IDs first, ignore other videos and cancel stale lookups',async()=>{
+    const lookups=[];
+    await page.route('https://www.imdb.com/title/tt*/',async route=>{
+      const id=new URL(route.request().url()).pathname.split('/')[2];
+      lookups.push(id);
+      const video=(id,type)=>({node:{id,contentType:{id:'amzn1.imdb.video.contenttype.'+type}}});
+      const edges=[video('vi1','clip')];
+      if(id!=='tt203') edges.push(video('vi'+id.slice(2),'trailer'));
+      const props={pageProps:{aboveTheFoldData:{id,primaryVideos:{edges}}}};
+      if(id==='tt202') await new Promise(resolve=>setTimeout(resolve,500));
+      await route.fulfill({contentType:'text/html',body:'<script id="__NEXT_DATA__" type="application/json">'+JSON.stringify({props})+'</script>'});
+    });
+    await run(many(2,['201','202','203'].map(id=>'<li data-testid="cred_actor_'+id+'"><a href="/title/tt'+id+'/">Film '+id+'</a></li>').join('')));
+    await cards.first().click();
+    assert.equal(await $('trailer').isVisible(),false);
+    await page.keyboard.press('ArrowRight');
+    assert.equal(await $('trailer').getAttribute('href'),'https://www.imdb.com/video/vi123456/');
+    assert.equal(await $('trailer').getAttribute('target'),'_blank');
+    await $('trailer').focus();
+    await page.keyboard.press('ArrowLeft');
+    assert.equal(await $('trailer').getAttribute('href'),null);
+    assert.equal(await host.evaluate(el=>el.shadowRoot.activeElement?.id),'open');
+    await page.waitForTimeout(300);
+    assert.deepEqual(lookups,[]);
+    await $('view').click();
+    await cards.filter({hasText:'Film 201'}).click();
+    await $('trailer').waitFor();
+    assert.equal(await $('trailer').getAttribute('href'),'https://www.imdb.com/video/vi201/');
+    const pending=page.waitForRequest('**/title/tt202/');
+    await $('next').click();
+    await pending;
+    const clip=page.waitForResponse('**/title/tt203/');
+    await $('next').click();
+    await clip;
+    await page.waitForTimeout(350);
+    assert.equal(await $('trailer').isVisible(),false);
+    assert.equal(await $('trailer').getAttribute('href'),null);
+    await $('view').click();
+    await cards.filter({hasText:'Film 201'}).click();
+    assert.equal(await $('trailer').getAttribute('href'),'https://www.imdb.com/video/vi201/');
+    assert.deepEqual(lookups,['tt201','tt202','tt203']);
   });
   assert.deepEqual(errors,[]);
 } finally {await context.close();}

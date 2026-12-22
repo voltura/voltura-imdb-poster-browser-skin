@@ -6,4 +6,4 @@ Run `npm run build:demo` to capture the shared interface, render the 1200 × 630
 
 The website walkthrough runs the actual userscript against a fixed selection of public credits and rating examples in `tests/sample.js`. It loads poster images from IMDb’s image host. This sample is excluded from the extension. Keep the store screenshots from real IMDb pages separate.
 
-The previously published [YouTube video](https://www.youtube.com/watch?v=2qSl6gYvuIM) covers version 1.5.1. Rebuilding local media does not change it.
+The [YouTube demo](https://www.youtube.com/watch?v=s0SXxxa7KWM) shows the role filter, trailer button, poster navigation and return to the grid. Rebuilding local media does not update the uploaded video.

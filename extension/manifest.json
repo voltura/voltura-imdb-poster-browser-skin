@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Voltura IMDb Poster Browser",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "description": "Explore IMDb credits as posters. Filter by role, search titles or characters and compare IMDb and Rotten Tomatoes scores.",
   "homepage_url": "https://imdb.voltura.se/",
   "permissions": ["storage"],

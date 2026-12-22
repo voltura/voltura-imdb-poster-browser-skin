@@ -21,6 +21,7 @@ const samples=[
 ['9833646','Cara Delevingne: I Feel Everything',2017,6,'d','MV5BYzNhMWNjNTUtOWFiOC00ZWJkLTg2YmYtZWM5MTc1MWNjNTA4XkEyXkFqcGc@']
 ];
 const credits={actor:[],writer:[],producer:[],director:[]},cache=new Map();
+const trailers={'0110413':'vi2744254745','17009348':'vi96126489','31434030':'vi2645216025'};
 for(const [id,title,year,rating,keys,poster,score,slug] of samples) {
   const type=id==='9833646'?'musicVideo':'movie';
   const url='https://m.media-amazon.com/images/M/'+poster+'._V1_.jpg';
@@ -28,6 +29,7 @@ for(const [id,title,year,rating,keys,poster,score,slug] of samples) {
     const group=Object.keys(credits).find(name=>name.startsWith(key));
     const roles=key==='a'?['Blond Diver']:key==='w'&&id==='0119116'?['screenplay','story']:[];
     credits[group].push({node:{title:{id:'tt'+id,titleText:{text:title},releaseYear:{year},titleType:{id:type,text:type==='movie'?'Movie':'Music Video'},
+      latestTrailer:trailers[id]?{id:trailers[id]}:null,
       ratingsSummary:{aggregateRating:rating},primaryImage:{url}},creditedRoles:{edges:roles.map(text=>({node:{text}}))}}});
   }
   cache.set('rt:tt'+id,{key:[title,year,type].join(':'),expires:Date.now()+86400000,score:score??null,

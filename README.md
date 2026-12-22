@@ -18,13 +18,13 @@ If you’ve used the poster browser, [leave an honest review in the Chrome Web S
 
 ### Manual installation (alternative)
 
-1. Download [version 1.6.0](https://imdb.voltura.se/downloads/voltura-imdb-poster-browser-1.6.0.zip) and extract the ZIP into a folder you will keep.
+1. Download [version 1.7.0](https://imdb.voltura.se/downloads/voltura-imdb-poster-browser-1.7.0.zip) and extract the ZIP into a folder you will keep.
 2. Open `chrome://extensions`, enable **Developer mode**, select **Load unpacked**, and choose the extracted folder containing `manifest.json`.
 3. Open or refresh an IMDb person page and click **Browse posters**.
 
 To update this unpacked installation, extract the latest ZIP into the same folder, reload the extension at `chrome://extensions`, and refresh IMDb.
 
-Only IMDb person-page access, Rotten Tomatoes access, and local storage are used. See the [privacy policy](https://imdb.voltura.se/privacy.html).
+The extension runs on IMDb person pages, checks IMDb for trailers, retrieves Rotten Tomatoes ratings and uses local storage. See the [privacy policy](https://imdb.voltura.se/privacy.html).
 
 If both methods are installed, the first to start supplies the interface and the other skips it. To choose which one runs, disable the other and refresh IMDb. Rating caches remain separate.
 
@@ -42,13 +42,14 @@ If the button does not appear, check that Tampermonkey and the script are enable
 ## How to use
 
 - The **Poster grid** opens by default. Use **↑** / **↓** to scroll, or scroll normally. Select a poster to open it on its own.
-- In the single-poster view, use **←** / **→**, the large arrows, or swipe to browse. The full-height areas beside the poster stay clickable. A compact gold circle highlights the arrow on hover. Returning to the grid restores the current poster and keyboard focus. **Home** and **End** jump to the first and last title.
-- In 1.6, filter by Acting, Writing, Producing or Directing when multiple departments are available. Shared titles count once. Search by title, original title or character without needing accents. Most rated appears when every rated title has an exact vote count.
+- You can also use **Browse posters** while viewing a person's photos on IMDb. Closing the poster browser returns you to the same photo.
+- In the single-poster view, use **←** / **→**, the arrows, or swipe to browse. The full-height areas beside the poster stay clickable. The framed arrows turn gold on hover. Returning to the grid restores the current poster and keyboard focus. **Home** and **End** jump to the first and last title.
+- Filter by Acting, Writing, Producing or Directing when multiple departments are available. Shared titles count once. Search by title, original title or character without needing accents. Most rated appears when every rated title has an exact vote count.
 - Choose **Movies** or **All credits**, and sort by newest, oldest, title, **IMDb rating ↓**, or **Rotten Tomatoes rating ↓**. Highest IMDb rating is the default. Unrated titles appear last when sorting by rating, including films with a 0% RT score above those without a score.
 - Posters that are missing or fail to load show the title and year instead.
-- Compact Rotten Tomatoes score links sit beside the year and IMDb score below posters, with a red tomato for **Fresh** (60% or higher) and a green splat for **Rotten** (below 60%). Hover for the full meaning. Links appear only when a critic score is available. Ratings normally load as posters come into view and are cached for 24 hours. Choosing **Rotten Tomatoes rating ↓** loads ratings for all matching titles and updates their order as results arrive; progress appears above the posters. Matches require the same title, release year and compatible type. In 1.6, use RT on or RT off to change the saved preference. Failed lookups can be retried in place.
+- Compact Rotten Tomatoes score links sit beside the year and IMDb score below posters, with a red tomato for **Fresh** (60% or higher) and a green splat for **Rotten** (below 60%). Hover for the full meaning. Links appear only when a critic score is available. Ratings normally load as posters come into view and are cached for 24 hours. Choosing **Rotten Tomatoes rating ↓** loads ratings for all matching titles and updates their order as results arrive; progress appears above the posters. Matches require the same title, release year and compatible type. Use RT on or RT off to change the saved preference. Failed lookups can be retried in place.
 - Remaining acting, writing, producing, and directing credits load automatically when you open the poster browser. Progress appears above the posters.
-- Click **Open on IMDb** to open the title's IMDb page in a new tab. Press **Esc** or click **×** to close the browser.
+- **Open on IMDb** opens the title page in a new tab. When IMDb lists a trailer, **Play trailer** opens it in a new tab and keeps your place in the poster browser. Press **Esc** or click **×** to close the browser.
 
 Each poster shows the person’s credit categories and available role details in both views. Titles shared by several categories appear once.
 

@@ -1,3 +1,10 @@
+# 1.7.0 release validation
+
+- The 22,430-byte ZIP has SHA-256 `8fca34e452759f9310eb4e352d0cc936b992bd36dd0b00bae4d085e8455289cd`. The build and manual download match. The manifest permissions are unchanged.
+- All 13 unit tests, 12 browser scenarios and 13 regression scenarios passed locally. The packaged extension tests cover credits loaded from the photo viewer, keyboard navigation, arrow styling, trailer selection, missing trailers, cancellation and narrow layouts. Website tests passed at 320, 390, 720 and 1280 pixels.
+- In regular Chrome the installed version showed no credits on Henry Cavill’s [photo page](https://www.imdb.com/name/nm0147147/mediaviewer/rm2862250241/). A temporary isolated run of the shared script with RT off and a distinct host ID loaded 40 titles including 32 movies, opened the Stardust trailer in IMDb’s player, and returned to photo 523 of 535. The live check used the development script before the keyboard focus fix. The final package was tested in Chromium with controlled IMDb and rating responses.
+- YouTube confirmed publication of the [captioned demo](https://youtu.be/s0SXxxa7KWM) as unlisted and reported no issues.
+
 # 1.6.0 release validation
 
 21 December 2026, Windows, Node 26.15.1 and Playwright 1.65.0.
