@@ -1,20 +1,19 @@
-# Chrome Web Store publication — 1.6.0
+# Chrome Web Store publication — 1.7.0
 
 ## Status
 
 - Extension ID: `enkeicnpgjfgaacchhbbdfhiblogekgb`.
-- Google confirmed submission of **1.6.0** on **21 December 2026 at 02:57 CET**. The dashboard showed **Pending review** with automatic publication enabled after approval.
-- **1.5.1** remained the published version at submission. The owner confirmed its publication on **2 November 2026**.
+- Google confirmed submission of **1.7.0** on **22 December 2026 at 14:41 CET**. The dashboard showed **Pending review** for 1.7.0 and **Published** for 1.6.0.
 - Public listing: https://chromewebstore.google.com/detail/voltura-imdb-poster-brows/enkeicnpgjfgaacchhbbdfhiblogekgb
-- The 1.6.0 submission updated the summary, description, both promo tiles, storage justification and test instructions. It retained the two live IMDb screenshots and the global promo video from the 1.5.1 submission on 1 November 2026.
+- The submission includes the updated package, listing description, two live IMDb screenshots, a captioned YouTube demo, host permission justification and reviewer instructions.
 - Product developer: Voltura AB.
 - Distribution: **free of charge**, **public**, **all regions**. **Publish automatically after review** was checked when submitting.
-- The submitted package `dist/voltura-imdb-poster-browser-1.6.0.zip` matches the [manual download](https://imdb.voltura.se/downloads/voltura-imdb-poster-browser-1.6.0.zip).
+- The submitted package `dist/voltura-imdb-poster-browser-1.7.0.zip` matches the [manual download](https://imdb.voltura.se/downloads/voltura-imdb-poster-browser-1.7.0.zip).
 - Publisher dashboard: https://chrome.google.com/webstore/devconsole/875eeba0-33ce-400d-b5d0-5b5b68abd0be/enkeicnpgjfgaacchhbbdfhiblogekgb/edit
 
 Update this status only after the dashboard confirms an upload or submission. Do not describe the product as available in the store until the public listing is accessible.
 
-## Submitted listing for 1.6.0
+## Submitted listing for 1.7.0
 
 Name: **Voltura IMDb Poster Browser**
 
@@ -27,6 +26,8 @@ Description:
 Turn an IMDb person’s filmography into a wall of posters, without leaving their page.
 
 - Browse acting, writing, producing, and directing credits in a poster grid or one poster at a time.
+- Open the poster wall while viewing a person's photos. Close it to return to the same image.
+- Select Play trailer on a poster to watch the trailer on IMDb in a new tab when available.
 - Filter by Acting, Writing, Producing or Directing. Shared films appear once with all their roles.
 - Search titles and characters without typing accents. Choose Movies or All credits.
 - Sort by IMDb score, Rotten Tomatoes critic score, newest, oldest or title. Sort by number of votes when IMDb supplies complete counts.
@@ -36,7 +37,7 @@ Turn an IMDb person’s filmography into a wall of posters, without leaving thei
 
 Open any IMDb person page and click Browse posters in the bottom-right corner. The grid opens with the highest IMDb ratings first. No account, subscription, or API key is required.
 
-Rotten Tomatoes scores load for eligible titles as you browse and are cached locally for 24 hours. Turn RT off to stop new title lookups and hide scores. Sorting by Rotten Tomatoes loads scores for matching titles. Matching requires the same title and release year; unavailable scores remain hidden. Site changes or unavailable third-party responses may affect results.
+Rotten Tomatoes scores load for eligible titles as you browse and are cached locally for 24 hours. Turn RT off to stop new Rotten Tomatoes lookups and hide scores. Sorting by Rotten Tomatoes loads scores for matching titles. Matching requires the same title and release year; unavailable scores remain hidden. Site changes or unavailable third-party responses may affect results.
 
 Free, independent software by Voltura AB. Not affiliated with IMDb or Rotten Tomatoes. Film information and poster artwork come from IMDb; critic scores come from Rotten Tomatoes.
 
@@ -50,23 +51,23 @@ Privacy policy: https://imdb.voltura.se/privacy.html
 
 - Store icon: `dist/extension/icons/128.png`.
 - Screenshots: `store/screenshots/luc-besson-grid.jpg` and `store/screenshots/luc-besson-single.jpg` — actual standalone extension on live IMDb, at 1280 × 800. No userscript or fixture screenshots are used for the store listing.
-- Promotional assets: `store/promo/small-promo.png` (440 × 280), `store/promo/marquee-promo.png` (1400 × 560), and the captioned 720p website demo with a sample filmography. Original vectors and reproducible generation instructions are in `store/promo/README.md`. The new website video is separate from the existing YouTube upload.
-- Global promo video: https://www.youtube.com/watch?v=2qSl6gYvuIM — unlisted on the owner's Joakim Skoglund channel, embedding enabled. YouTube confirmed publication and completed copyright checks with no issues found.
+- Promotional assets: `store/promo/small-promo.png` (440 × 280), `store/promo/marquee-promo.png` (1400 × 560), and the captioned 720p website demo with a sample filmography. Original vectors and reproducible generation instructions are in `store/promo/README.md`.
+- Global promo video: https://www.youtube.com/watch?v=s0SXxxa7KWM — unlisted on the owner's Joakim Skoglund channel, embedding enabled. YouTube confirmed publication and completed copyright checks with no issues found.
 
 ## Privacy and permissions
 
 Single purpose: Display and browse an IMDb person’s filmography as posters with credit details and IMDb/Rotten Tomatoes ratings.
 
 - `storage`: Cache Rotten Tomatoes matches and scores locally for 24 hours and remember whether scores are enabled.
-- IMDb person-page content scripts: Read displayed filmography data, load remaining supported credits, and add the poster browser on person pages only.
+- IMDb person-page content scripts: Read and expand credits. From photo pages the extension loads the same person’s IMDb profile in a same-origin frame. When a credit lacks trailer information the single-poster viewer checks that title’s IMDb page for trailer metadata.
 - `https://www.rottentomatoes.com/*`: Retrieve critic-score search results directly from Rotten Tomatoes. The worker constructs a fixed search endpoint from a title, omits credentials, rejects redirects, and accepts messages only from this extension’s top-level IMDb person content script.
-- Remote executable code: No. All JavaScript is in the uploaded package; remote HTML is parsed as data and is never executed.
+- Remote executable code: No. All extension logic ships in the ZIP. IMDb renders its own profile in the same-origin frame. The extension parses trailer metadata and critic scores as data.
 
 Submitted data disclosure: **Website content**. IMDb credit data and Rotten Tomatoes results are processed locally; film-title queries go directly to Rotten Tomatoes, which receives ordinary network information. **Web history** is unchecked because the extension does not collect a list of visited pages, retain a browsing history, or read the browser history database. No personally identifiable user information, health/payment/authentication data, communications, location data, or activity logging is collected. All three limited-use certifications were checked. The published privacy policy explains this handling; no claim of zero data handling is made merely because Voltura AB has no backend.
 
 ## Reviewer instructions
 
-No login or setup required. Open https://www.imdb.com/name/nm0000108/ (Luc Besson) or https://www.imdb.com/name/nm0000541/ (Bette Midler). Refresh existing tabs. Click Browse posters at bottom right. Try role filters, title/character search, Movies/All credits, RT on/off, sorting and automatic loading. Select a poster, test arrows, Home/End, score links and Escape. RT scores need network access and a matching title and year. Missing scores are expected.
+No login or setup required. Refresh https://www.imdb.com/name/nm0000108/ and click Browse posters. Try role filters, title or character search, sorting and RT on/off. Open https://www.imdb.com/name/nm0147147/mediaviewer/rm2862250241/ and click Browse posters. Select Stardust and allow a moment for Play trailer to appear. It opens IMDb in a new tab. Test arrows, Home/End and Escape to return to the same photo. Trailers and critic scores depend on availability.
 
 ## Publication checklist
 

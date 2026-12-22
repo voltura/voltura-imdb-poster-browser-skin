@@ -2,8 +2,12 @@
 
 - The 22,430-byte ZIP has SHA-256 `8fca34e452759f9310eb4e352d0cc936b992bd36dd0b00bae4d085e8455289cd`. The build and manual download match. The manifest permissions are unchanged.
 - All 13 unit tests, 12 browser scenarios and 13 regression scenarios passed locally. The packaged extension tests cover credits loaded from the photo viewer, keyboard navigation, arrow styling, trailer selection, missing trailers, cancellation and narrow layouts. Website tests passed at 320, 390, 720 and 1280 pixels.
-- In regular Chrome the installed version showed no credits on Henry Cavill’s [photo page](https://www.imdb.com/name/nm0147147/mediaviewer/rm2862250241/). A temporary isolated run of the shared script with RT off and a distinct host ID loaded 40 titles including 32 movies, opened the Stardust trailer in IMDb’s player, and returned to photo 523 of 535. The live check used the development script before the keyboard focus fix. The final package was tested in Chromium with controlled IMDb and rating responses.
+- In regular Chrome the installed version showed no credits on Henry Cavill’s [photo page](https://www.imdb.com/name/nm0147147/mediaviewer/rm2862250241/). A temporary isolated run of the shared script with RT off and a distinct host ID loaded 40 titles including 32 movies, opened the Stardust trailer in IMDb’s player, and returned to photo 523 of 535. This initial check used the development script before the keyboard focus fix.
 - YouTube confirmed publication of the [captioned demo](https://youtu.be/s0SXxxa7KWM) as unlisted and reported no issues.
+- After IMDb’s human verification, the packaged 1.7.0 extension ran in Chrome for Testing against live IMDb with no network mocks. Luc Besson’s wall showed 106 movies among 135 titles. The Fifth Element showed a 71% critic score and linked to vi854720793. Captured both Store screenshots at 1280 × 800.
+- The same packaged build loaded 32 movies among 40 titles from Henry Cavill’s photo viewer. Stardust linked to vi4018471193. After ArrowRight and Escape the poster browser was closed and the original photo URL was unchanged.
+- The [GitHub release](https://github.com/voltura/voltura-imdb-poster-browser-skin/releases/tag/v1.7.0) includes the ZIP and its checksum. Extension checks, website checks and Pages deployment succeeded for commit 840e7fa. The published ZIP matched the SHA-256 above. The live homepage, privacy policy, userscript, social image and demo matched the release files.
+- Chrome Web Store confirmed submission at 14:41 CET on 22 December 2026. Package information showed 1.7.0 pending review and 1.6.0 published. Automatic publication was selected.
 
 # 1.6.0 release validation
 
